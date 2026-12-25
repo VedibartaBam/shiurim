@@ -38,7 +38,10 @@ header.top{background:var(--card);border-bottom:1px solid var(--line);position:s
 
 /* hero */
 .hero{background:var(--ink);color:var(--paper)}
-.hero .wrap{padding-top:44px;padding-bottom:40px;display:flex;flex-direction:column;gap:14px}
+.hero .wrap{padding-top:44px;padding-bottom:40px;display:flex;flex-wrap:wrap;align-items:center;gap:28px 56px}
+.htext{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.rav{flex:0 0 230px;margin:0}
+.rav img{display:block;width:100%;height:auto;aspect-ratio:560/699;object-fit:cover;border-radius:120px 120px 14px 14px;box-shadow:0 0 0 1px rgba(233,217,166,.55),0 0 0 7px #1C2433,0 0 0 8px rgba(233,217,166,.25),0 18px 40px rgba(0,0,0,.35)}
 .kicker{color:var(--gold);font-size:14px;letter-spacing:.06em}
 .hero h1{margin:0;font:900 clamp(32px,5vw,54px)/1.1 var(--serif)}
 .hero p{margin:0;color:#D8D3C7;font-size:18px;max-width:640px}
@@ -153,6 +156,8 @@ footer a{color:var(--gold)}
   .brand small{display:none}
   .brand b{font-size:17px}
   .hero .wrap{padding-top:28px;padding-bottom:26px}
+  .rav{order:-1;flex:0 0 120px;width:120px}
+  .rav img{aspect-ratio:1;border-radius:50%;object-position:50% 22%;box-shadow:0 0 0 1px rgba(233,217,166,.55),0 0 0 5px #1C2433,0 0 0 6px rgba(233,217,166,.25)}
   .acts .ib.sh{display:none}
 }
 .closetree{display:none!important}
@@ -173,6 +178,7 @@ footer a{color:var(--gold)}
 
 <section class="hero">
 <div class="wrap">
+<div class="htext">
 <span class="kicker">לעילוי נשמת מורנו ורבנו</span>
 <h1>ודיברת בם</h1>
 <p class="sub1">שיעורי הרב מנחם בן יעקב זצ"ל</p>
@@ -183,6 +189,8 @@ footer a{color:var(--gold)}
 <button type="submit">חיפוש</button>
 </form>
 <span class="stats" id="stats">טוען את רשימת השיעורים…</span>
+</div>
+<figure class="rav" style="margin-block:0"><img src="rav.jpg" alt="הרב מנחם בן יעקב זצ&quot;ל" width="560" height="699"></figure>
 </div>
 </section>
 
