@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>שיעורי הרב מנחם בן יעקב זצ"ל</title>
+<meta name="claude:search" content="אתר ארכיון שיעורי תורה בעברית: עץ תיקיות של שיעורי שמע ושיעורים כתובים, חיפוש, נגן עם שליטה במהירות, מועדפים ושיתוף. עיצוב כחול כהה ושמנת עם נגיעות זהב. דומה לספריית פודקאסטים או ארכיון שיעורים.">
+<meta name="description" content="ארכיון שיעורי הרב מנחם בן יעקב זצ&quot;ל – שיעורי שמע, שיעורים כתובים ודפי מקורות, עם חיפוש ונגן.">
+<meta name="theme-color" content="#1C2433">
+<meta property="og:title" content="שיעורי הרב מנחם בן יעקב זצ&quot;ל">
+<meta property="og:description" content="ארכיון השיעורים – להאזנה, לקריאה ולהורדה">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1C2433;--ink2:#2B3547;--paper:#F6F2E9;--card:#FFFDF8;--line:#E2DACB;--line2:#C9BFAE;--soft:#EFE8DA;--muted:#5E5A52;--brass:#7A5A12;--gold:#E9D9A6;--serif:'Frank Ruhl Libre',serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Heebo,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.5;padding-bottom:110px}
+a{color:var(--brass)}
+button{font:inherit;color:inherit}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid #2F6FB5;outline-offset:2px}
+
+/* header */
+header.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.logo{width:42px;height:42px;border-radius:10px;background:var(--ink);color:var(--gold);display:flex;align-items:center;justify-content:center;font:700 22px var(--serif);flex:none}
+.brand b{font:700 19px var(--serif);display:block;line-height:1.2}
+.brand small{color:var(--muted);font-size:13px}
+.topbtns{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:9px 14px;font-weight:500;font-size:15px;cursor:pointer;text-decoration:none;color:var(--ink);min-height:44px}
+.btn:hover{background:var(--soft)}
+.btn.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.dark:hover{background:var(--ink2)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* hero */
+.hero{background:var(--ink);color:var(--paper)}
+.hero .wrap{padding-top:44px;padding-bottom:40px;display:flex;flex-direction:column;gap:14px}
+.kicker{color:var(--gold);font-size:14px;letter-spacing:.06em}
+.hero h1{margin:0;font:900 clamp(32px,5vw,54px)/1.1 var(--serif)}
+.hero p{margin:0;color:#D8D3C7;font-size:18px;max-width:640px}
+.search{display:flex;max-width:680px;background:var(--card);border-radius:12px;overflow:hidden;margin-top:6px}
+.search input{flex:1;min-width:0;border:0;padding:16px 18px;font:400 17px Heebo,sans-serif;color:var(--ink);background:transparent}
+.search input:focus{outline:none}
+.search:focus-within{outline:3px solid var(--gold)}
+.search button{border:0;background:var(--gold);color:var(--ink);font-weight:700;padding:0 22px;cursor:pointer}
+.stats{color:#B9B3A6;font-size:14px}
+
+/* layout */
+.main{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;padding-top:28px}
+aside.tree{flex:1 1 260px;max-width:320px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 10px;position:sticky;top:84px;max-height:calc(100vh - 210px);overflow:auto}
+aside.tree h2{font:700 20px var(--serif);margin:0 8px 8px}
+.content{flex:999 1 560px;min-width:0}
+.tree ul{list-style:none;margin:0;padding:0}
+.tree ul ul{padding-inline-start:14px;border-inline-start:1px solid var(--line);margin-inline-start:10px}
+.node{display:flex;align-items:center;gap:2px}
+.tog{width:28px;height:32px;border:0;background:none;cursor:pointer;color:var(--muted);flex:none;display:flex;align-items:center;justify-content:center}
+.tog svg{width:14px;height:14px;transition:transform .15s}
+.tog[aria-expanded="true"] svg{transform:rotate(-90deg)}
+.tog.none{visibility:hidden}
+.fl{flex:1;text-align:start;border:0;background:none;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.fl:hover{background:var(--soft)}
+.fl.on{background:var(--ink);color:var(--paper)}
+.fl .c{color:var(--muted);font-size:12px}
+.fl.on .c{color:#B9B3A6}
+.treebtn{display:none}
+
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px;font-weight:500;min-height:40px}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+select{font:inherit;border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:8px 10px;min-height:40px;color:var(--ink)}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:6px}
+.crumbs button{border:0;background:none;color:var(--brass);cursor:pointer;padding:2px;text-decoration:underline}
+h2.title{font:700 30px/1.2 var(--serif);margin:0 0 12px}
+.subs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.sub{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px;align-items:center;font-size:15px;min-height:44px}
+.sub:hover{background:var(--soft)}
+.sub svg{width:18px;height:18px;color:var(--brass)}
+.sub .c{color:var(--muted);font-size:12px}
+
+/* list */
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:14px;padding:12px 6px;border-bottom:1px solid var(--line)}
+.row.cur{background:#F3EBD6}
+.row.hl{animation:hl 2s}
+@keyframes hl{from{background:var(--gold)}}
+.pb{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pb svg{width:16px;height:16px;fill:currentColor}
+.pb.doc{background:var(--soft);color:var(--brass);border:1px solid var(--line2)}
+.pb.doc svg{fill:none;stroke:currentColor;stroke-width:2;width:20px;height:20px}
+.pb.off{background:#D9D2C4;color:var(--muted);cursor:default}
+.info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.info .t{font-weight:700;font-size:17px;overflow-wrap:anywhere;text-align:start;background:none;border:0;padding:0;cursor:pointer}
+.info .t:hover{text-decoration:underline}
+.info .m{font-size:13px;color:var(--muted)}
+.prog{height:3px;background:var(--line);border-radius:2px;max-width:220px;margin-top:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--brass)}
+.acts{display:flex;gap:2px;flex:none}
+.ib{width:44px;height:44px;border:0;background:none;border-radius:10px;cursor:pointer;color:var(--muted);display:flex;align-items:center;justify-content:center;text-decoration:none}
+.ib:hover{background:var(--soft);color:var(--ink)}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.ib.fav svg{fill:var(--brass);stroke:var(--brass)}
+.more{display:block;margin:18px auto 0}
+.empty{padding:40px 10px;text-align:center;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);background:var(--soft);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+
+/* player */
+.player{position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line2);box-shadow:0 -6px 20px rgba(28,36,51,.1);z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+.player[hidden]{display:none}
+.player .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.player .pb{width:48px;height:48px}
+.pinfo{min-width:150px;flex:1 1 200px;display:flex;flex-direction:column}
+.pinfo b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinfo span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seek{flex:3 1 260px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.seek input{flex:1;accent-color:var(--brass);direction:rtl}
+.pctl{display:flex;gap:4px;align-items:center}
+.pctl .ib{font-size:12px;font-weight:700;color:var(--ink)}
+.rate{direction:ltr;border:1px solid var(--line2);background:transparent;border-radius:8px;padding:6px 10px;font-weight:700;font-size:13px;cursor:pointer;min-height:40px;min-width:56px}
+
+/* dialogs */
+dialog{border:0;border-radius:16px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--ink)}
+dialog.wide{max-width:min(1000px,96vw)}
+dialog::backdrop{background:rgba(28,36,51,.55)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h3{margin:0;font:700 22px var(--serif)}
+.db{padding:20px;display:flex;flex-direction:column;gap:14px}
+.db label{font-weight:500;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.db input[type=text],.db input[type=password],.db select{font:inherit;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:#fff;min-height:44px}
+.db .hint{font-size:13px;color:var(--muted);margin:0}
+.msg{font-size:14px;border-radius:10px;padding:10px 12px}
+.msg.ok{background:#E3EFE0;color:#24502A}
+.msg.err{background:#F6E0DA;color:#7A2816}
+.viewer{width:100%;height:min(75vh,820px);border:0;display:block;background:#eee}
+.share{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+footer{margin-top:56px;background:var(--ink);color:#D8D3C7}
+footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
+footer b{font:700 20px var(--serif);color:var(--paper)}
+footer a{color:var(--gold)}
+
+@media (max-width:860px){
+  aside.tree{display:none;position:fixed;inset:0;max-width:none;max-height:none;border-radius:0;z-index:40;top:0;padding-top:16px}
+  aside.tree.open{display:block}
+  .treebtn{display:inline-flex}
+  .closetree{display:inline-flex!important}
+  .topbtns .lbl{display:none}
+  .brand small{display:none}
+  .brand b{font-size:17px}
+  .hero .wrap{padding-top:28px;padding-bottom:26px}
+  .acts .ib.sh{display:none}
+}
+.closetree{display:none!important}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#" id="home"><span class="logo" aria-hidden="true">ב</span><span><b>שיעורי הרב מנחם בן יעקב זצ"ל</b><small>ארכיון שיעורים · שמע ושיעורים כתובים</small></span></a>
+<div class="topbtns">
+<button class="btn" id="shareSite" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="lbl">שיתוף האתר</span></button>
+<button class="btn dark" id="openUpload" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span class="lbl">העלאת שיעור</span></button>
+</div>
+</div>
+</header>
+
+<section class="hero">
+<div class="wrap">
+<span class="kicker">לעילוי נשמת מורנו ורבנו</span>
+<h1>תורתו של הרב מנחם בן יעקב זצ"ל</h1>
+<p>שיעורי השמע, השיעורים הכתובים ודפי המקורות – במקום אחד, פתוחים להאזנה, לקריאה ולהורדה.</p>
+<form class="search" id="searchForm" role="search">
+<label class="vh" for="q">חיפוש שיעור</label>
+<input id="q" type="search" placeholder="חיפוש לפי נושא, מסכת, פרשה או חג…" autocomplete="off">
+<button type="submit">חיפוש</button>
+</form>
+<span class="stats" id="stats">טוען את רשימת השיעורים…</span>
+</div>
+</section>
+
+<div class="wrap main">
+<aside class="tree" id="tree" aria-label="עץ השיעורים">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2>עץ השיעורים</h2><button class="btn closetree" type="button" id="closeTree">סגירה</button></div>
+<ul id="treeRoot"></ul>
+</aside>
+
+<main class="content" id="content">
+<div class="bar">
+<div class="tabs" role="group" aria-label="סינון">
+<button class="tab" type="button" data-f="all" aria-pressed="true">הכול</button>
+<button class="tab" type="button" data-f="audio" aria-pressed="false">שמע</button>
+<button class="tab" type="button" data-f="doc" aria-pressed="false">כתובים</button>
+<button class="tab" type="button" data-f="fav" aria-pressed="false">מועדפים</button>
+<button class="tab" type="button" data-f="recent" aria-pressed="false">האזנתי לאחרונה</button>
+</div>
+<div style="display:flex;gap:8px;align-items:center">
+<button class="btn treebtn" type="button" id="openTree"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h8"/></svg>עץ השיעורים</button>
+<label class="vh" for="sort">מיון</label>
+<select id="sort"><option value="name">לפי שם</option><option value="new">חדש קודם</option><option value="old">ישן קודם</option></select>
+</div>
+</div>
+<div class="crumbs" id="crumbs"></div>
+<h2 class="title" id="title">כל השיעורים</h2>
+<div class="subs" id="subs"></div>
+<div id="notice"></div>
+<ul class="list" id="list"></ul>
+<button class="btn more" id="more" type="button" hidden>להציג עוד</button>
+</main>
+</div>
+
+<footer>
+<div class="wrap">
+<div style="display:flex;flex-direction:column;gap:6px;max-width:520px"><b>לעילוי נשמת הרב מנחם בן יעקב זצ"ל</b><span style="font-size:14px">יש לכם הקלטה, סיכום או דף מקורות משיעורי הרב? נשמח לקבל ולהוסיף לאתר.</span></div>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:14px"><span id="updated"></span><a href="mailto:shiurim.benyaakov@gmail.com">shiurim.benyaakov@gmail.com</a></div>
+</div>
+</footer>
+
+<div class="player" id="player" hidden>
+<div class="wrap">
+<button class="pb" id="pp" type="button" aria-label="ניגון"></button>
+<div class="pinfo"><b id="pTitle"></b><span id="pPath"></span></div>
+<div class="seek"><span id="tCur">0:00</span><label class="vh" for="pos">מיקום בשיעור</label><input id="pos" type="range" min="0" max="0" step="1" value="0"><span id="tDur">0:00</span></div>
+<div class="pctl">
+<button class="ib" type="button" id="back" aria-label="15 שניות אחורה">‎−15</button>
+<button class="ib" type="button" id="fwd" aria-label="15 שניות קדימה">‎+15</button>
+<button class="rate" type="button" id="rate" aria-label="מהירות השמעה">1×</button>
+<a class="ib" id="dl" href="#" target="_blank" rel="noopener" aria-label="הורדה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></a>
+<button class="ib" type="button" id="closeP" aria-label="סגירת הנגן"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+</div>
+</div>
+<audio id="audio" preload="metadata"></audio>
+
+<dialog id="docDlg" class="wide" aria-labelledby="docTitle">
+<div class="dh"><h3 id="docTitle"></h3><div style="display:flex;gap:6px"><a class="btn" id="docOpen" target="_blank" rel="noopener">פתיחה בדרייב</a><button class="btn" type="button" data-close>סגירה</button></div></div>
+<iframe class="viewer" id="docFrame" title="תצוגת המסמך"></iframe>
+</dialog>
+
+<dialog id="shareDlg" aria-labelledby="shareTitle">
+<div class="dh"><h3 id="shareTitle">שיתוף</h3><button class="btn" type="button" data-close>סגירה</button></div>
+<div class="db">
+<p class="hint" id="shareWhat"></p>
+<div class="share">
+<a class="btn" id="shWa" target="_blank" rel="noopener">וואטסאפ</a>
+<a class="btn" id="shTg" target="_blank" rel="noopener">טלגרם</a>
+<a class="btn" id="shMail">דוא"ל</a>
+<button class="btn" type="button" id="shCopy">העתקת קישור</button>
+</div>
+</div>
+</dialog>
+
+<dialog id="upDlg" aria-labelledby="upTitle">
+<div class="dh"><h3 id="upTitle">העלאת שיעור</h3><button class="btn" type="button" data-close>סגירה</button></div>
+<form class="db" id="upForm">
+<p class="hint">ההעלאה פתוחה רק למי שקיבל קוד אישי. אין לכם קוד? כתבו לנו: <a href="mailto:shiurim.benyaakov@gmail.com">shiurim.benyaakov@gmail.com</a></p>
+<label>קוד אישי<span style="display:flex;gap:8px"><input type="password" id="upCode" autocomplete="off" style="flex:1"><button class="btn" type="button" id="upCheck">בדיקה</button></span></label>
+<div id="upStep" hidden style="display:flex;flex-direction:column;gap:14px">
+<label>לאיזו תיקייה?<select id="upFolder"></select></label>
+<label>תת־תיקייה חדשה (לא חובה)<input type="text" id="upNew" placeholder="למשל: גיטין תשפ&quot;ז"></label>
+<label>הקובץ (שמע, PDF או Word, עד 35MB)<input type="file" id="upFile" accept="audio/*,.mp3,.m4a,.pdf,.doc,.docx"></label>
+<label>שם השיעור כפי שיופיע באתר<input type="text" id="upName" placeholder="נושא – מקום – תאריך"></label>
+<p class="hint">השם הופך לכותרת באתר, לכן כדאי לכלול בו נושא, מקום ותאריך.</p>
+<button class="btn dark" type="submit" id="upGo">העלאה</button>
+</div>
+<div id="upMsg" role="status"></div>
+</form>
+</dialog>
+
+<script>
+/* ===== הגדרות – ממלאים אחרי ההקמה (ראו מדריך ההקמה) ===== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbwWqRDsnxKaFsu-ZGhxiO-JR6Y3UG6PyADVgnXmmDSjzf9tDYSvJjS87ysfKG4wGL-_DQ/exec';   // כתובת ה-Web App של Apps Script (מסתיימת ב-/exec)
+const API_KEY = 'AIzaSyAU6jNiR2YoUQproZQj-hqU4IDtH8cO-lw';   // מפתח Google Drive API להשמעת הקבצים
+const ROOT_ID = '1hi5jMqnZxjTW9enJjXH1DgJzEgj_Ok7k';
+/* ========================================================= */
+
+const DEMO = null;
+const MAX_MB = 35, PAGE = 60, RATES = [1, 1.25, 1.5, 1.75, 2, 0.75];
+const $ = s => document.querySelector(s);
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('by_' + k); return v ? JSON.parse(v) : d } catch (e) { return d } },
+  set(k, v) { try { localStorage.setItem('by_' + k, JSON.stringify(v)) } catch (e) {} }
+};
+const ICON = {
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
+  doc: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M9 13h8M9 17h8"/></svg>',
+  folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg>',
+  star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+  share: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
+  dl: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>',
+  chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>'
+};
+
+/* ---------- עיבוד שמות ---------- */
+const HEB = 'א-ת';
+function pretty(s) {
+  return String(s)
+    .replace(/\.(mp3|wav|wma|m4a|opus|ogg|aac|pdf|docx?|txt)$/i, '')
+    .replace(/^\d{3} \d{5} /, '')
+    .replace(new RegExp('([' + HEB + '])_([' + HEB + '])', 'g'), '$1"$2')
+    .replace(new RegExp('([' + HEB + '])_(?=\\s|$|[-–])', 'g'), "$1'")
+    .replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+}
+const FIN = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
+function norm(s) {
+  return String(s).toLowerCase().replace(/[\u0591-\u05C7]/g, '').replace(/[ךםןףץ]/g, c => FIN[c])
+    .replace(/["'״׳_\-–.,:;()\[\]+]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function ext(n) { const m = /\.([a-z0-9]+)$/i.exec(n); return m ? m[1].toLowerCase() : '' }
+function kind(f) {
+  const e = ext(f.name), m = f.mime || '';
+  if (m.indexOf('audio') === 0 || ['mp3', 'wav', 'wma', 'm4a', 'opus', 'ogg', 'aac'].includes(e)) return 'audio';
+  if (m === 'application/pdf' || /word|document/.test(m) || ['pdf', 'doc', 'docx'].includes(e)) return 'doc';
+  return 'other';
+}
+function playable(f) { return kind(f) === 'audio' && ext(f.name) !== 'wma' }
+function fmtTime(s) { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0') }
+function fmtSize(b) { return b > 1e6 ? (b / 1e6).toFixed(b > 1e8 ? 0 : 1) + 'MB' : Math.max(1, Math.round(b / 1e3)) + 'KB' }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+function mediaUrl(id) { return API_KEY ? 'https://www.googleapis.com/drive/v3/files/' + id + '?alt=media&key=' + API_KEY : 'https://drive.usercontent.google.com/download?id=' + id + '&export=download' }
+function dlUrl(id) { return 'https://drive.google.com/uc?export=download&id=' + id }
+
+/* ---------- מצב ---------- */
+let IDX = null, FILES = [], BYID = {}, FOLDERS = {}, CHILDREN = {}, COUNTS = {};
+const st = { folder: ROOT_ID, filter: 'all', q: '', sort: LS.get('sort', 'name'), shown: PAGE };
+let favs = new Set(LS.get('favs', [])), recent = LS.get('recent', []), pos = LS.get('pos', {});
+
+function load(idx) {
+  IDX = idx;
+  FOLDERS = { [ROOT_ID]: { id: ROOT_ID, path: [], name: 'כל השיעורים' } };
+  idx.folders.forEach(f => FOLDERS[f.id] = { id: f.id, path: f.path, name: pretty(f.path[f.path.length - 1]) });
+  const byPath = {}; Object.values(FOLDERS).forEach(f => byPath[f.path.join('\u241F')] = f.id);
+  CHILDREN = {}; Object.values(FOLDERS).forEach(f => {
+    if (!f.path.length) return;
+    const p = byPath[f.path.slice(0, -1).join('\u241F')] || ROOT_ID;
+    f.parent = p; (CHILDREN[p] = CHILDREN[p] || []).push(f.id);
+  });
+  Object.values(CHILDREN).forEach(a => a.sort((x, y) => FOLDERS[x].name.localeCompare(FOLDERS[y].name, 'he', { numeric: true })));
+  FILES = idx.files.filter(f => kind(f) !== 'other').map(f => Object.assign({}, f, { title: pretty(f.name), k: kind(f), where: f.path.map(pretty).join(' › ') }));
+  FILES.forEach(f => { f.key = norm(f.title + ' ' + f.path.join(' ')); BYID[f.id] = f });
+  COUNTS = {}; FILES.forEach(f => { let id = f.folderId; while (id && FOLDERS[id]) { COUNTS[id] = (COUNTS[id] || 0) + 1; id = FOLDERS[id].parent } });
+  COUNTS[ROOT_ID] = FILES.length;
+  const na = FILES.filter(f => f.k === 'audio').length;
+  $('#stats').textContent = na + ' שיעורי שמע · ' + (FILES.length - na) + ' שיעורים כתובים ודפי מקורות';
+  $('#updated').textContent = 'עודכן: ' + new Date(idx.updated).toLocaleDateString('he-IL');
+  renderTree(); render(); route();
+}
+
+/* ---------- עץ ---------- */
+function renderTree() {
+  const open = new Set(LS.get('open', []));
+  function li(id, depth) {
+    const f = FOLDERS[id], kids = CHILDREN[id] || [], isOpen = open.has(id) || depth === 0;
+    let h = '<li><div class="node">' + (id === ROOT_ID ? '' : '<button class="tog' + (kids.length ? '' : ' none') + '" type="button" data-tog="' + id + '" aria-expanded="' + isOpen + '" aria-label="פתיחת ' + esc(f.name) + '">' + ICON.chev + '</button>') +
+      '<button class="fl" type="button" data-go="' + id + '"><span>' + esc(f.name) + '</span><span class="c">' + (COUNTS[id] || 0) + '</span></button></div>';
+    if (kids.length && (isOpen || id === ROOT_ID)) h += '<ul>' + kids.map(k => li(k, depth + 1)).join('') + '</ul>';
+    return h + '</li>';
+  }
+  $('#treeRoot').innerHTML = li(ROOT_ID, 0);
+  markTree();
+}
+function markTree() { document.querySelectorAll('.fl').forEach(b => b.classList.toggle('on', b.dataset.go === st.folder && !st.q && st.filter !== 'fav' && st.filter !== 'recent')) }
+$('#treeRoot').addEventListener('click', e => {
+  const t = e.target.closest('[data-tog]'), g = e.target.closest('[data-go]');
+  if (t) { const open = new Set(LS.get('open', [])); open.has(t.dataset.tog) ? open.delete(t.dataset.tog) : open.add(t.dataset.tog); LS.set('open', [...open]); renderTree() }
+  else if (g) { goFolder(g.dataset.go); $('#tree').classList.remove('open') }
+});
+function goFolder(id, keep) {
+  st.folder = id; st.q = ''; $('#q').value = ''; if (st.filter === 'fav' || st.filter === 'recent') setFilter('all', true);
+  st.shown = PAGE; const open = new Set(LS.get('open', [])); let p = FOLDERS[id] && FOLDERS[id].parent; while (p) { open.add(p); p = FOLDERS[p].parent } open.add(id); LS.set('open', [...open]);
+  renderTree(); render(); if (!keep) history.replaceState(null, '', id === ROOT_ID ? location.pathname : '#d=' + id);
+  $('#content').scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+
+/* ---------- רשימה ---------- */
+function inFolder(f, id) { if (id === ROOT_ID) return true; let x = f.folderId; while (x) { if (x === id) return true; x = FOLDERS[x] && FOLDERS[x].parent } return false }
+function current() {
+  let a;
+  if (st.filter === 'fav') a = FILES.filter(f => favs.has(f.id));
+  else if (st.filter === 'recent') a = recent.map(r => BYID[r]).filter(Boolean);
+  else a = FILES.filter(f => (st.q || inFolder(f, st.folder)) && (st.filter === 'all' || f.k === st.filter));
+  if (st.q) { const words = norm(st.q).split(' ').filter(Boolean); a = a.filter(f => words.every(w => f.key.includes(w))) }
+  if (st.filter !== 'recent') {
+    if (st.sort === 'name') a.sort((x, y) => (x.path.join('/') + '/' + x.title).localeCompare(y.path.join('/') + '/' + y.title, 'he', { numeric: true }));
+    else a.sort((x, y) => st.sort === 'new' ? y.created.localeCompare(x.created) : x.created.localeCompare(y.created));
+  }
+  return a;
+}
+function render() {
+  const fol = FOLDERS[st.folder] || FOLDERS[ROOT_ID];
+  const special = st.filter === 'fav' ? 'מועדפים' : st.filter === 'recent' ? 'האזנתי לאחרונה' : '';
+  $('#title').textContent = st.q ? 'תוצאות חיפוש: ' + st.q : special || fol.name;
+  let cr = '';
+  if (!special && fol.id !== ROOT_ID) {
+    const chain = []; let p = fol.parent; while (p) { chain.unshift(p); p = FOLDERS[p].parent }
+    cr = chain.map(id => '<button type="button" data-go="' + id + '">' + esc(FOLDERS[id].name) + '</button><span>›</span>').join('');
+  }
+  $('#crumbs').innerHTML = cr;
+  const kids = (!special && !st.q) ? (CHILDREN[fol.id] || []) : [];
+  $('#subs').innerHTML = kids.map(id => '<button class="sub" type="button" data-go="' + id + '">' + ICON.folder + '<span>' + esc(FOLDERS[id].name) + '</span><span class="c">' + (COUNTS[id] || 0) + '</span></button>').join('');
+  const a = current();
+  const wma = a.some(f => f.k === 'audio' && !playable(f));
+  $('#notice').innerHTML = wma ? '<p class="note">חלק מההקלטות שמורות בפורמט ישן (WMA) שהדפדפן לא מנגן. אפשר להוריד אותן, והן יומרו בקרוב.</p>' : '';
+  $('#list').innerHTML = a.length ? a.slice(0, st.shown).map(row).join('') :
+    '<li class="empty">' + (st.filter === 'fav' ? 'עוד לא סימנתם מועדפים. לחצו על הכוכב ליד שיעור כדי לשמור אותו כאן.' : st.filter === 'recent' ? 'עוד לא האזנתם לשיעורים.' : 'לא נמצאו שיעורים.') + '</li>';
+  $('#more').hidden = a.length <= st.shown;
+  markTree(); markCur();
+}
+function row(f) {
+  const p = pos[f.id], d = p && p.d ? Math.min(100, Math.round(p.t / p.d * 100)) : 0;
+  const btn = f.k === 'doc' ? '<button class="pb doc" type="button" data-open="' + f.id + '" aria-label="קריאת ' + esc(f.title) + '">' + ICON.doc + '</button>'
+    : playable(f) ? '<button class="pb" type="button" data-play="' + f.id + '" aria-label="ניגון ' + esc(f.title) + '">' + ICON.play + '</button>'
+      : '<span class="pb off" title="פורמט שהדפדפן לא מנגן" aria-hidden="true">' + ICON.play + '</span>';
+  const meta = [f.where || 'ראשי', f.k === 'doc' ? ext(f.name).toUpperCase() : (playable(f) ? '' : 'WMA – להורדה בלבד'), fmtSize(f.size)].filter(Boolean).join(' · ');
+  return '<li class="row" id="r-' + f.id + '">' + btn +
+    '<div class="info"><button class="t" type="button" ' + (f.k === 'doc' ? 'data-open' : playable(f) ? 'data-play' : 'data-dl') + '="' + f.id + '">' + esc(f.title) + '</button><span class="m">' + esc(meta) + '</span>' + (d ? '<span class="prog" aria-label="הושמעו ' + d + '%"><i style="width:' + d + '%"></i></span>' : '') + '</div>' +
+    '<div class="acts"><button class="ib' + (favs.has(f.id) ? ' fav' : '') + '" type="button" data-fav="' + f.id + '" aria-pressed="' + favs.has(f.id) + '" aria-label="מועדף">' + ICON.star + '</button>' +
+    '<button class="ib sh" type="button" data-share="' + f.id + '" aria-label="שיתוף">' + ICON.share + '</button>' +
+    '<a class="ib" href="' + dlUrl(f.id) + '" target="_blank" rel="noopener" aria-label="הורדה">' + ICON.dl + '</a></div></li>';
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-play],[data-open],[data-fav],[data-share],[data-go],[data-dl]');
+  if (!t || t.closest('#treeRoot')) return;
+  const d = t.dataset;
+  if (d.play) play(d.play);
+  else if (d.open) openDoc(d.open);
+  else if (d.dl) window.open(dlUrl(d.dl), '_blank');
+  else if (d.fav) { favs.has(d.fav) ? favs.delete(d.fav) : favs.add(d.fav); LS.set('favs', [...favs]); render() }
+  else if (d.share) { const f = BYID[d.share]; share(f.title, location.origin + location.pathname + '#f=' + f.id) }
+  else if (d.go) goFolder(d.go);
+});
+$('#more').onclick = () => { st.shown += PAGE; render() };
+function setFilter(f, quiet) { st.filter = f; st.shown = PAGE; document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f)); if (!quiet) render() }
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => setFilter(b.dataset.f));
+$('#sort').value = st.sort; $('#sort').onchange = e => { st.sort = e.target.value; LS.set('sort', st.sort); render() };
+let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { st.q = e.target.value.trim(); st.shown = PAGE; if (st.q && (st.filter === 'fav' || st.filter === 'recent')) setFilter('all', true); render() }, 200) });
+$('#searchForm').onsubmit = e => { e.preventDefault(); st.q = $('#q').value.trim(); render(); $('#content').scrollIntoView({ behavior: 'smooth' }) };
+$('#home').onclick = e => { e.preventDefault(); setFilter('all', true); goFolder(ROOT_ID); window.scrollTo(0, 0) };
+$('#openTree').onclick = () => $('#tree').classList.add('open');
+$('#closeTree').onclick = () => $('#tree').classList.remove('open');
+
+/* ---------- נגן ---------- */
+const au = $('#audio'); let cur = null, saveT = 0;
+function play(id) {
+  const f = BYID[id]; if (!f) return;
+  if (cur === id) { au.paused ? au.play() : au.pause(); return }
+  cur = id; au.src = mediaUrl(id); au.playbackRate = LS.get('rate', 1);
+  const p = pos[id]; if (p && p.t > 5 && (!p.d || p.t < p.d - 10)) au.currentTime = p.t;
+  au.play().catch(() => {});
+  $('#player').hidden = false; $('#pTitle').textContent = f.title; $('#pPath').textContent = f.where; $('#dl').href = dlUrl(id);
+  recent = [id].concat(recent.filter(x => x !== id)).slice(0, 40); LS.set('recent', recent);
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: f.title, artist: 'הרב מנחם בן יעקב זצ"ל', album: f.where });
+    navigator.mediaSession.setActionHandler('seekbackward', () => skip(-15));
+    navigator.mediaSession.setActionHandler('seekforward', () => skip(15));
+  }
+  markCur();
+}
+function markCur() {
+  document.querySelectorAll('.row.cur').forEach(r => r.classList.remove('cur'));
+  document.querySelectorAll('[data-play]').forEach(b => { if (b.classList.contains('pb')) { const on = b.dataset.play === cur && !au.paused; b.innerHTML = on ? ICON.pause : ICON.play; b.setAttribute('aria-label', (on ? 'השהיית ' : 'ניגון ') + BYID[b.dataset.play].title) } });
+  if (cur) { const r = document.getElementById('r-' + cur); if (r) r.classList.add('cur') }
+  $('#pp').innerHTML = au.paused ? ICON.play : ICON.pause; $('#pp').setAttribute('aria-label', au.paused ? 'ניגון' : 'השהיה');
+}
+function skip(s) { au.currentTime = Math.max(0, Math.min((au.duration || 0), au.currentTime + s)) }
+$('#pp').onclick = () => { if (cur) au.paused ? au.play() : au.pause() };
+$('#back').onclick = () => skip(-15); $('#fwd').onclick = () => skip(15);
+$('#rate').onclick = () => { const r = RATES[(RATES.indexOf(au.playbackRate) + 1) % RATES.length] || 1; au.playbackRate = r; LS.set('rate', r); $('#rate').textContent = r + '×' };
+$('#rate').textContent = LS.get('rate', 1) + '×';
+$('#closeP').onclick = () => { au.pause(); $('#player').hidden = true; cur = null; markCur() };
+$('#pos').oninput = e => { au.currentTime = +e.target.value };
+au.addEventListener('play', markCur); au.addEventListener('pause', () => { markCur(); savePos(true) });
+au.addEventListener('loadedmetadata', () => { $('#pos').max = Math.floor(au.duration || 0); $('#tDur').textContent = fmtTime(au.duration) });
+au.addEventListener('timeupdate', () => { $('#pos').value = Math.floor(au.currentTime); $('#tCur').textContent = fmtTime(au.currentTime); savePos() });
+au.addEventListener('error', () => { if (cur) { $('#pPath').textContent = 'לא ניתן לנגן את הקובץ כאן – אפשר להוריד אותו' } });
+function savePos(now) { if (!cur) return; const t = Date.now(); if (!now && t - saveT < 5000) return; saveT = t; pos[cur] = { t: Math.floor(au.currentTime), d: Math.floor(au.duration || 0) }; LS.set('pos', pos) }
+document.addEventListener('keydown', e => { if (e.code === 'Space' && cur && !e.target.closest('input,select,textarea,button,dialog,a')) { e.preventDefault(); au.paused ? au.play() : au.pause() } });
+
+/* ---------- מסמכים ושיתוף ---------- */
+function openDoc(id) {
+  const f = BYID[id]; $('#docTitle').textContent = f.title;
+  $('#docFrame').src = 'https://drive.google.com/file/d/' + id + '/preview';
+  $('#docOpen').href = 'https://drive.google.com/file/d/' + id + '/view';
+  $('#docDlg').showModal(); history.replaceState(null, '', '#f=' + id);
+}
+$('#docDlg').addEventListener('close', () => { $('#docFrame').src = 'about:blank' });
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+function share(title, url) {
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ title: title, url: url }).catch(() => {}); return }
+  const txt = title + '\n' + url;
+  $('#shareWhat').textContent = title;
+  $('#shWa').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
+  $('#shTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(title);
+  $('#shMail').href = 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(txt);
+  $('#shCopy').textContent = 'העתקת קישור';
+  $('#shCopy').onclick = () => { navigator.clipboard.writeText(url).then(() => $('#shCopy').textContent = 'הקישור הועתק ✓') };
+  $('#shareDlg').showModal();
+}
+$('#shareSite').onclick = () => share('שיעורי הרב מנחם בן יעקב זצ"ל', location.origin + location.pathname);
+
+/* ---------- קישורים ישירים ---------- */
+function route() {
+  const h = location.hash, m = /^#([fd])=(.+)$/.exec(h); if (!m) return;
+  if (m[1] === 'd' && FOLDERS[m[2]]) goFolder(m[2], true);
+  if (m[1] === 'f' && BYID[m[2]]) {
+    const f = BYID[m[2]]; goFolder(f.folderId in FOLDERS ? f.folderId : ROOT_ID, true);
+    const i = current().findIndex(x => x.id === f.id); if (i >= st.shown) { st.shown = i + 1; render() }
+    const r = document.getElementById('r-' + f.id); if (r) { r.scrollIntoView({ block: 'center' }); r.classList.add('hl') }
+    if (f.k === 'doc') openDoc(f.id);
+  }
+}
+
+/* ---------- העלאה ---------- */
+const up = { code: '' };
+$('#openUpload').onclick = () => {
+  if (!API_URL) { $('#upMsg').innerHTML = '<p class="msg err">ההעלאה תעבוד אחרי חיבור האתר לשרת (שלב ההקמה).</p>' }
+  $('#upDlg').showModal();
+};
+function api(body) { return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(r => r.json()) }
+function upMsg(t, ok) { $('#upMsg').innerHTML = t ? '<p class="msg ' + (ok ? 'ok' : 'err') + '">' + esc(t) + '</p>' : '' }
+$('#upCheck').onclick = () => {
+  if (!API_URL) return;
+  const code = $('#upCode').value.trim(); if (!code) return;
+  upMsg('בודק…', true);
+  api({ action: 'check', code: code }).then(r => {
+    if (!r.ok) { upMsg(r.error || 'הקוד לא תקין'); return }
+    up.code = code; upMsg('שלום ' + r.name + ', אפשר להעלות.', true);
+    const opts = Object.values(FOLDERS).sort((a, b) => a.path.join('/').localeCompare(b.path.join('/'), 'he', { numeric: true }))
+      .map(f => '<option value="' + f.id + '">' + esc(f.id === ROOT_ID ? '(התיקייה הראשית)' : f.path.map(pretty).join(' › ')) + '</option>').join('');
+    $('#upFolder').innerHTML = opts; if (FOLDERS[st.folder]) $('#upFolder').value = st.folder;
+    $('#upStep').hidden = false;
+  }).catch(() => upMsg('אין חיבור לשרת. נסו שוב.'));
+};
+$('#upFile').onchange = e => { const f = e.target.files[0]; if (f && !$('#upName').value) $('#upName').value = f.name.replace(/\.[^.]+$/, '') };
+$('#upForm').onsubmit = e => {
+  e.preventDefault(); const file = $('#upFile').files[0];
+  if (!up.code) return upMsg('יש לבדוק קוד קודם');
+  if (!file) return upMsg('לא נבחר קובץ');
+  if (file.size > MAX_MB * 1048576) return upMsg('הקובץ גדול מ-' + MAX_MB + 'MB');
+  const name = ($('#upName').value.trim() || file.name.replace(/\.[^.]+$/, '')) + (ext(file.name) ? '.' + ext(file.name) : '');
+  $('#upGo').disabled = true; upMsg('מעלה… זה יכול לקחת דקה או שתיים, אל תסגרו את החלון.', true);
+  const rd = new FileReader();
+  rd.onload = () => {
+    api({ action: 'upload', code: up.code, folderId: $('#upFolder').value, newFolder: $('#upNew').value.trim(), name: name, mime: file.type, data: String(rd.result).split(',')[1] })
+      .then(r => {
+        $('#upGo').disabled = false;
+        if (!r.ok) return upMsg(r.error || 'ההעלאה נכשלה');
+        upMsg('השיעור הועלה. תודה רבה!', true); $('#upFile').value = ''; $('#upName').value = ''; refresh();
+      }).catch(() => { $('#upGo').disabled = false; upMsg('ההעלאה נכשלה. נסו שוב.') });
+  };
+  rd.readAsDataURL(file);
+};
+
+/* ---------- טעינה ---------- */
+function refresh() {
+  if (!API_URL) { load(DEMO); return }
+  fetch(API_URL).then(r => r.json()).then(idx => { LS.set('idx', idx); load(idx) })
+    .catch(() => { if (!IDX) $('#stats').textContent = 'לא הצלחנו לטעון את רשימת השיעורים. נסו לרענן.' });
+}
+const cached = API_URL && LS.get('idx', null);
+if (cached) load(cached);
+refresh();
+window.addEventListener('hashchange', route);
+</script>
+</body>
+</html>
