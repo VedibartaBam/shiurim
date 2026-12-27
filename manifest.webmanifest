@@ -1,0 +1,18 @@
+{
+  "name": "ודיברת בם – שיעורי הרב מנחם בן יעקב זצ\"ל",
+  "short_name": "ודיברת בם",
+  "description": "שיעורי השמע, השיעורים המצולמים, השיעורים הכתובים ודפי המקורות של הרב מנחם בן יעקב זצ\"ל",
+  "lang": "he",
+  "dir": "rtl",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F2E9",
+  "theme_color": "#1C2433",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

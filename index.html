@@ -177,6 +177,11 @@ footer a{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@hebcal/core@5.10.1/dist/bundle.min.js" defer></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ודיברת בם">
 </head>
 <body>
 <header class="top">
@@ -185,6 +190,7 @@ footer a{color:var(--gold)}
 <div class="topbtns">
 <a class="btn" href="acharei-mitato.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c-1.6 2-2.3 3.3-2.3 4.4a2.3 2.3 0 0 0 4.6 0c0-1.1-.7-2.4-2.3-4.4z"/><path d="M12 9.2v1.8"/><rect x="8.5" y="11" width="7" height="10" rx="1"/><path d="M6 21h12"/></svg><span class="lbl">אחר מיטתו – מאמרים והספדים</span></a>
 <a class="btn" href="https://meirtv.com/rabbis/3802/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="lbl">שיעורים באתר מכון מאיר</span></a>
+<button class="btn" id="installApp" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M11 18h2"/></svg><span class="lbl">התקנת האפליקציה</span></button>
 <button class="btn" id="shareSite" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="lbl">שיתוף האתר</span></button>
 <button class="btn dark" id="openUpload" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span class="lbl">העלאת שיעור</span></button>
 </div>
@@ -286,6 +292,17 @@ footer a{color:var(--gold)}
 </div>
 </div>
 <iframe class="viewer" id="trFrame" title="תמלול השיעור" style="height:min(60vh,700px)"></iframe>
+</dialog>
+
+<dialog id="iosDlg" aria-labelledby="iosTitle">
+<div class="dh"><h3 id="iosTitle">התקנת האפליקציה</h3><button class="btn" type="button" data-close>סגירה</button></div>
+<div class="db">
+<ol style="margin:0;padding-inline-start:22px;line-height:1.9">
+<li>לוחצים על כפתור <b>השיתוף</b> בתחתית ספארי (ריבוע עם חץ למעלה).</li>
+<li>גוללים ובוחרים <b>"הוספה למסך הבית"</b>.</li>
+<li>לוחצים <b>"הוספה"</b> – והאייקון של "ודיברת בם" יופיע במסך הבית.</li>
+</ol>
+</div>
 </dialog>
 
 <dialog id="shareDlg" aria-labelledby="shareTitle">
@@ -659,6 +676,19 @@ function route() {
     if (f.k === 'video') openVideo(f.id);
   }
 }
+
+/* ---------- התקנה כאפליקציה ---------- */
+let deferredInstall = null;
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; if (!standalone) $('#installApp').hidden = false });
+window.addEventListener('appinstalled', () => { $('#installApp').hidden = true; deferredInstall = null });
+if (isIOS && !standalone) $('#installApp').hidden = false;
+$('#installApp').onclick = async () => {
+  if (deferredInstall) { deferredInstall.prompt(); const r = await deferredInstall.userChoice; if (r.outcome === 'accepted') $('#installApp').hidden = true; deferredInstall = null }
+  else $('#iosDlg').showModal();
+};
 
 /* ---------- העלאה ---------- */
 const up = { code: '' };
