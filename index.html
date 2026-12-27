@@ -100,6 +100,10 @@ h2.title{font:700 30px/1.2 var(--serif);margin:0 0 12px}
 @keyframes hl{from{background:var(--gold)}}
 .pb{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .pb svg{width:16px;height:16px;fill:currentColor}
+.pb.vid{width:72px;height:44px;border-radius:8px;background:#000 center/cover no-repeat;position:relative;overflow:hidden}
+.pb.vid::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25)}
+.pb.vid svg{position:relative;z-index:1;width:18px;height:18px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.vframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
 .pb.doc{background:var(--soft);color:var(--brass);border:1px solid var(--line2)}
 .pb.doc svg{fill:none;stroke:currentColor;stroke-width:2;width:20px;height:20px}
 .pb.off{background:#D9D2C4;color:var(--muted);cursor:default}
@@ -217,6 +221,7 @@ footer a{color:var(--gold)}
 <button class="tab" type="button" data-f="all" aria-pressed="true">הכול</button>
 <button class="tab" type="button" data-f="audio" aria-pressed="false">שמע</button>
 <button class="tab" type="button" data-f="doc" aria-pressed="false">כתובים</button>
+<button class="tab" type="button" data-f="video" aria-pressed="false">וידאו</button>
 <button class="tab" type="button" data-f="fav" aria-pressed="false">מועדפים</button>
 <button class="tab" type="button" data-f="recent" aria-pressed="false">האזנתי לאחרונה</button>
 </div>
@@ -263,6 +268,11 @@ footer a{color:var(--gold)}
 <dialog id="docDlg" class="wide" aria-labelledby="docTitle">
 <div class="dh"><h3 id="docTitle"></h3><div style="display:flex;gap:6px"><a class="btn" id="docOpen" target="_blank" rel="noopener">פתיחה בדרייב</a><button class="btn" type="button" data-close>סגירה</button></div></div>
 <iframe class="viewer" id="docFrame" title="תצוגת המסמך"></iframe>
+</dialog>
+
+<dialog id="vidDlg" class="wide" aria-labelledby="vidTitle">
+<div class="dh"><h3 id="vidTitle"></h3><div style="display:flex;gap:6px"><a class="btn" id="vidOpen" target="_blank" rel="noopener">צפייה ביוטיוב</a><button class="btn" type="button" data-close>סגירה</button></div></div>
+<iframe class="vframe" id="vidFrame" title="נגן וידאו" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 </dialog>
 
 <dialog id="trDlg" class="wide" aria-labelledby="trTitle">
@@ -330,6 +340,7 @@ const ICON = {
   star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
   share: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
   dl: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>',
+  ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
   chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>'
 };
 
@@ -350,6 +361,7 @@ function norm(s) {
 }
 function ext(n) { const m = /\.([a-z0-9]+)$/i.exec(n); return m ? m[1].toLowerCase() : '' }
 function kind(f) {
+  if (f.yt) return 'video';
   const e = ext(f.name), m = f.mime || '';
   if (m.indexOf('audio') === 0 || ['mp3', 'wav', 'wma', 'm4a', 'opus', 'ogg', 'aac'].includes(e)) return 'audio';
   if (m === 'application/pdf' || /word|document/.test(m) || ['pdf', 'doc', 'docx'].includes(e)) return 'doc';
@@ -383,7 +395,8 @@ function load(idx) {
   COUNTS = {}; FILES.forEach(f => { let id = f.folderId; while (id && FOLDERS[id]) { COUNTS[id] = (COUNTS[id] || 0) + 1; id = FOLDERS[id].parent } });
   COUNTS[ROOT_ID] = FILES.length;
   const na = FILES.filter(f => f.k === 'audio').length;
-  $('#stats').textContent = na + ' שיעורי שמע · ' + (FILES.length - na) + ' שיעורים כתובים ודפי מקורות';
+  const nv = FILES.filter(f => f.k === 'video').length, nd = FILES.length - na - nv;
+  $('#stats').textContent = na + ' שיעורי שמע · ' + (nv ? nv + ' שיעורי וידאו · ' : '') + nd + ' שיעורים כתובים ודפי מקורות';
   $('#updated').textContent = 'עודכן: ' + new Date(idx.updated).toLocaleDateString('he-IL');
   renderTree(); render(); route();
 }
@@ -423,7 +436,7 @@ function current() {
   else a = FILES.filter(f => (st.q || inFolder(f, st.folder)) && (st.filter === 'all' || f.k === st.filter));
   if (st.q) { const words = norm(st.q).split(' ').filter(Boolean); a = a.filter(f => words.every(w => f.key.includes(w))) }
   if (st.filter !== 'recent') {
-    if (st.sort === 'name') a.sort((x, y) => (x.path.join('/') + '/' + x.title).localeCompare(y.path.join('/') + '/' + y.title, 'he', { numeric: true }));
+    if (st.sort === 'name') a.sort((x, y) => (x.yt && y.yt && x.folderId === y.folderId && x.pos != null && y.pos != null) ? x.pos - y.pos : (x.path.join('/') + '/' + x.title).localeCompare(y.path.join('/') + '/' + y.title, 'he', { numeric: true }));
     else a.sort((x, y) => st.sort === 'new' ? y.created.localeCompare(x.created) : x.created.localeCompare(y.created));
   }
   return a;
@@ -488,7 +501,7 @@ function homeView() {
 (function waitCal(n) { if (window.hebcal) { CAL = null; if (IDX) render() } else if (n < 60) setTimeout(() => waitCal(n + 1), 250) })(0);
 
 function render() {
-  const home = IDX && !st.q && st.folder === ROOT_ID && (st.filter === 'all' || st.filter === 'audio' || st.filter === 'doc');
+  const home = IDX && !st.q && st.folder === ROOT_ID && (st.filter === 'all' || st.filter === 'audio' || st.filter === 'doc' || st.filter === 'video');
   $('#today').hidden = $('#hdate').hidden = !home; $('#list').hidden = $('#title').hidden = !!home;
   if (home) {
     $('#crumbs').innerHTML = ''; $('#subs').innerHTML = ''; $('#notice').innerHTML = '';
@@ -514,6 +527,14 @@ function render() {
   markTree(); markCur();
 }
 function row(f) {
+  if (f.k === 'video') {
+    const vm = [f.where, f.dur ? fmtTime(f.dur) : ''].filter(Boolean).join(' · ');
+    return '<li class="row" id="r-' + f.id + '"><button class="pb vid" type="button" data-video="' + f.id + '" style="background-image:url(https://i.ytimg.com/vi/' + f.yt + '/mqdefault.jpg)" aria-label="צפייה ב' + esc(f.title) + '">' + ICON.play + '</button>' +
+      '<div class="info"><button class="t" type="button" data-video="' + f.id + '">' + esc(f.title) + '</button><span class="m">' + esc(vm) + '</span></div>' +
+      '<div class="acts"><button class="ib' + (favs.has(f.id) ? ' fav' : '') + '" type="button" data-fav="' + f.id + '" aria-pressed="' + favs.has(f.id) + '" aria-label="מועדף">' + ICON.star + '</button>' +
+      '<button class="ib sh" type="button" data-share="' + f.id + '" aria-label="שיתוף">' + ICON.share + '</button>' +
+      '<a class="ib" href="https://www.youtube.com/watch?v=' + f.yt + '" target="_blank" rel="noopener" aria-label="פתיחה ביוטיוב">' + ICON.ext + '</a></div></li>';
+  }
   const p = pos[f.id], d = p && p.d ? Math.min(100, Math.round(p.t / p.d * 100)) : 0;
   const btn = f.k === 'doc' ? '<button class="pb doc" type="button" data-open="' + f.id + '" aria-label="קריאת ' + esc(f.title) + '">' + ICON.doc + '</button>'
     : playable(f) ? '<button class="pb" type="button" data-play="' + f.id + '" aria-label="ניגון ' + esc(f.title) + '">' + ICON.play + '</button>'
@@ -526,10 +547,11 @@ function row(f) {
     '<a class="ib" href="' + dlUrl(f.id) + '" target="_blank" rel="noopener" aria-label="הורדה">' + ICON.dl + '</a></div></li>';
 }
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-play],[data-open],[data-fav],[data-share],[data-go],[data-dl],[data-tr]');
+  const t = e.target.closest('[data-play],[data-open],[data-fav],[data-share],[data-go],[data-dl],[data-tr],[data-video]');
   if (!t || t.closest('#treeRoot')) return;
   const d = t.dataset;
-  if (d.tr) openTr(d.tr);
+  if (d.video) openVideo(d.video);
+  else if (d.tr) openTr(d.tr);
   else if (d.play) play(d.play);
   else if (d.open) openDoc(d.open);
   else if (d.dl) window.open(dlUrl(d.dl), '_blank');
@@ -585,6 +607,14 @@ function savePos(now) { if (!cur) return; const t = Date.now(); if (!now && t - 
 document.addEventListener('keydown', e => { if (e.code === 'Space' && cur && !e.target.closest('input,select,textarea,button,dialog,a')) { e.preventDefault(); au.paused ? au.play() : au.pause() } });
 
 /* ---------- מסמכים ושיתוף ---------- */
+function openVideo(id) {
+  const f = BYID[id]; if (!f) return; if (!au.paused) au.pause();
+  $('#vidTitle').textContent = f.title;
+  $('#vidFrame').src = 'https://www.youtube-nocookie.com/embed/' + f.yt + '?autoplay=1&rel=0';
+  $('#vidOpen').href = 'https://www.youtube.com/watch?v=' + f.yt;
+  $('#vidDlg').showModal(); history.replaceState(null, '', '#f=' + id);
+}
+$('#vidDlg').addEventListener('close', () => { $('#vidFrame').src = 'about:blank' });
 function openDoc(id) {
   const f = BYID[id]; $('#docTitle').textContent = f.title;
   $('#docFrame').src = 'https://drive.google.com/file/d/' + id + '/preview';
@@ -626,6 +656,7 @@ function route() {
     const i = current().findIndex(x => x.id === f.id); if (i >= st.shown) { st.shown = i + 1; render() }
     const r = document.getElementById('r-' + f.id); if (r) { r.scrollIntoView({ block: 'center' }); r.classList.add('hl') }
     if (f.k === 'doc') openDoc(f.id);
+    if (f.k === 'video') openVideo(f.id);
   }
 }
 
