@@ -81,7 +81,7 @@ select{font:inherit;border:1px solid var(--line2);background:var(--card);border-
 .crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:6px}
 .crumbs button{border:0;background:none;color:var(--brass);cursor:pointer;padding:2px;text-decoration:underline}
 h2.title{font:700 30px/1.2 var(--serif);margin:0 0 12px}
-.hdate{margin:-6px 0 18px;color:var(--muted);font-size:15px}
+.hdate{margin:0 0 8px;color:var(--muted);font-size:15px}
 #today h3{font:700 21px var(--serif);margin:26px 0 8px;color:var(--brass);display:flex;align-items:center;gap:8px}
 #today h3:first-child{margin-top:4px}
 #today .hint{color:var(--muted);font-size:15px;margin:0 0 10px}
@@ -489,9 +489,9 @@ function homeView() {
 
 function render() {
   const home = IDX && !st.q && st.folder === ROOT_ID && (st.filter === 'all' || st.filter === 'audio' || st.filter === 'doc');
-  $('#today').hidden = $('#hdate').hidden = !home; $('#list').hidden = !!home;
+  $('#today').hidden = $('#hdate').hidden = !home; $('#list').hidden = $('#title').hidden = !!home;
   if (home) {
-    $('#title').textContent = 'לזמן הזה'; $('#crumbs').innerHTML = ''; $('#subs').innerHTML = ''; $('#notice').innerHTML = '';
+    $('#crumbs').innerHTML = ''; $('#subs').innerHTML = ''; $('#notice').innerHTML = '';
     $('#today').innerHTML = homeView(); $('#more').hidden = true; markTree(); markCur(); return;
   }
   const fol = FOLDERS[st.folder] || FOLDERS[ROOT_ID];
