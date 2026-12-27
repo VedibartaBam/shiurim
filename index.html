@@ -110,6 +110,9 @@ h2.title{font:700 30px/1.2 var(--serif);margin:0 0 12px}
 .ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
 .ib.fav svg{fill:var(--brass);stroke:var(--brass)}
 .more{display:block;margin:18px auto 0}
+.trb{border:1px solid var(--line2);background:var(--card);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:500;cursor:pointer;color:var(--brass);margin-top:4px;align-self:flex-start;min-height:32px}
+.trb:hover{background:var(--soft)}
+.ainote{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-inline-start:3px solid var(--brass);border-radius:8px;padding:10px 14px;font-size:14px;margin:0}
 .empty{padding:40px 10px;text-align:center;color:var(--muted)}
 .note{font-size:13px;color:var(--muted);background:var(--soft);border-radius:10px;padding:10px 14px;margin-bottom:14px}
 
@@ -170,6 +173,7 @@ footer a{color:var(--gold)}
 <div class="wrap">
 <a class="brand" href="#" id="home"><span class="logo" aria-hidden="true">ו</span><span><b>ודיברת בם</b><small>שיעורי הרב מנחם בן יעקב זצ"ל</small></span></a>
 <div class="topbtns">
+<a class="btn" href="acharei-mitato.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c-2 3-3 5-3 7a3 3 0 0 0 6 0c0-2-1-4-3-7z"/><path d="M8 21h8M12 13v8"/></svg><span class="lbl">אחר מיטתו</span></a>
 <button class="btn" id="shareSite" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="lbl">שיתוף האתר</span></button>
 <button class="btn dark" id="openUpload" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span class="lbl">העלאת שיעור</span></button>
 </div>
@@ -250,6 +254,19 @@ footer a{color:var(--gold)}
 <dialog id="docDlg" class="wide" aria-labelledby="docTitle">
 <div class="dh"><h3 id="docTitle"></h3><div style="display:flex;gap:6px"><a class="btn" id="docOpen" target="_blank" rel="noopener">פתיחה בדרייב</a><button class="btn" type="button" data-close>סגירה</button></div></div>
 <iframe class="viewer" id="docFrame" title="תצוגת המסמך"></iframe>
+</dialog>
+
+<dialog id="trDlg" class="wide" aria-labelledby="trTitle">
+<div class="dh"><h3 id="trTitle"></h3><button class="btn" type="button" data-close>סגירה</button></div>
+<div class="db">
+<p class="ainote"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:2px;color:var(--brass)"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span><b>תמלול אוטומטי.</b> התמלול נעשה באמצעות בינה מלאכותית, ועלולות להיות בו טעויות. אין לראות בו נוסח מדויק של דברי הרב. מצאתם טעות? כתבו לנו: shiurim.benyaakov@gmail.com</span></p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<a class="btn dark" id="trDocx" target="_blank" rel="noopener">הורדה כקובץ Word</a>
+<a class="btn" id="trPdf" target="_blank" rel="noopener">הורדה כ-PDF</a>
+<a class="btn" id="trOpen" target="_blank" rel="noopener">פתיחה בחלון חדש</a>
+</div>
+</div>
+<iframe class="viewer" id="trFrame" title="תמלול השיעור" style="height:min(60vh,700px)"></iframe>
 </dialog>
 
 <dialog id="shareDlg" aria-labelledby="shareTitle">
@@ -337,12 +354,12 @@ function mediaUrl(id) { return API_KEY ? 'https://www.googleapis.com/drive/v3/fi
 function dlUrl(id) { return 'https://drive.google.com/uc?export=download&id=' + id }
 
 /* ---------- מצב ---------- */
-let IDX = null, FILES = [], BYID = {}, FOLDERS = {}, CHILDREN = {}, COUNTS = {};
+let TR = {}, IDX = null, FILES = [], BYID = {}, FOLDERS = {}, CHILDREN = {}, COUNTS = {};
 const st = { folder: ROOT_ID, filter: 'all', q: '', sort: LS.get('sort', 'name'), shown: PAGE };
 let favs = new Set(LS.get('favs', [])), recent = LS.get('recent', []), pos = LS.get('pos', {});
 
 function load(idx) {
-  IDX = idx;
+  IDX = idx; TR = idx.transcripts || {};
   FOLDERS = { [ROOT_ID]: { id: ROOT_ID, path: [], name: 'כל השיעורים' } };
   idx.folders.forEach(f => FOLDERS[f.id] = { id: f.id, path: f.path, name: pretty(f.path[f.path.length - 1]) });
   const byPath = {}; Object.values(FOLDERS).forEach(f => byPath[f.path.join('\u241F')] = f.id);
@@ -429,16 +446,17 @@ function row(f) {
       : '<span class="pb off" title="פורמט שהדפדפן לא מנגן" aria-hidden="true">' + ICON.play + '</span>';
   const meta = [f.where || 'ראשי', f.k === 'doc' ? ext(f.name).toUpperCase() : (playable(f) ? '' : 'WMA – להורדה בלבד'), fmtSize(f.size)].filter(Boolean).join(' · ');
   return '<li class="row" id="r-' + f.id + '">' + btn +
-    '<div class="info"><button class="t" type="button" ' + (f.k === 'doc' ? 'data-open' : playable(f) ? 'data-play' : 'data-dl') + '="' + f.id + '">' + esc(f.title) + '</button><span class="m">' + esc(meta) + '</span>' + (d ? '<span class="prog" aria-label="הושמעו ' + d + '%"><i style="width:' + d + '%"></i></span>' : '') + '</div>' +
+    '<div class="info"><button class="t" type="button" ' + (f.k === 'doc' ? 'data-open' : playable(f) ? 'data-play' : 'data-dl') + '="' + f.id + '">' + esc(f.title) + '</button><span class="m">' + esc(meta) + '</span>' + (TR[f.id] ? '<button class="trb" type="button" data-tr="' + f.id + '">להורדת תמלול</button>' : '') + (d ? '<span class="prog" aria-label="הושמעו ' + d + '%"><i style="width:' + d + '%"></i></span>' : '') + '</div>' +
     '<div class="acts"><button class="ib' + (favs.has(f.id) ? ' fav' : '') + '" type="button" data-fav="' + f.id + '" aria-pressed="' + favs.has(f.id) + '" aria-label="מועדף">' + ICON.star + '</button>' +
     '<button class="ib sh" type="button" data-share="' + f.id + '" aria-label="שיתוף">' + ICON.share + '</button>' +
     '<a class="ib" href="' + dlUrl(f.id) + '" target="_blank" rel="noopener" aria-label="הורדה">' + ICON.dl + '</a></div></li>';
 }
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-play],[data-open],[data-fav],[data-share],[data-go],[data-dl]');
+  const t = e.target.closest('[data-play],[data-open],[data-fav],[data-share],[data-go],[data-dl],[data-tr]');
   if (!t || t.closest('#treeRoot')) return;
   const d = t.dataset;
-  if (d.play) play(d.play);
+  if (d.tr) openTr(d.tr);
+  else if (d.play) play(d.play);
   else if (d.open) openDoc(d.open);
   else if (d.dl) window.open(dlUrl(d.dl), '_blank');
   else if (d.fav) { favs.has(d.fav) ? favs.delete(d.fav) : favs.add(d.fav); LS.set('favs', [...favs]); render() }
@@ -501,6 +519,17 @@ function openDoc(id) {
 }
 $('#docDlg').addEventListener('close', () => { $('#docFrame').src = 'about:blank' });
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+function openTr(id) {
+  const f = BYID[id], doc = TR[id]; if (!doc) return;
+  const base = 'https://docs.google.com/document/d/' + doc;
+  $('#trTitle').textContent = 'תמלול: ' + f.title;
+  $('#trDocx').href = base + '/export?format=docx';
+  $('#trPdf').href = base + '/export?format=pdf';
+  $('#trOpen').href = base + '/view';
+  $('#trFrame').src = base + '/preview';
+  $('#trDlg').showModal();
+}
+$('#trDlg').addEventListener('close', () => { $('#trFrame').src = 'about:blank' });
 function share(title, url) {
   if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ title: title, url: url }).catch(() => {}); return }
   const txt = title + '\n' + url;
