@@ -81,6 +81,11 @@ select{font:inherit;border:1px solid var(--line2);background:var(--card);border-
 .crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:6px}
 .crumbs button{border:0;background:none;color:var(--brass);cursor:pointer;padding:2px;text-decoration:underline}
 h2.title{font:700 30px/1.2 var(--serif);margin:0 0 12px}
+.hdate{margin:-6px 0 18px;color:var(--muted);font-size:15px}
+#today h3{font:700 21px var(--serif);margin:26px 0 8px;color:var(--brass);display:flex;align-items:center;gap:8px}
+#today h3:first-child{margin-top:4px}
+#today .hint{color:var(--muted);font-size:15px;margin:0 0 10px}
+#today .subs{margin-top:4px}
 .subs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .sub{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px;align-items:center;font-size:15px;min-height:44px}
 .sub:hover{background:var(--soft)}
@@ -167,6 +172,7 @@ footer a{color:var(--gold)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@hebcal/core@5.10.1/dist/bundle.min.js" defer></script>
 </head>
 <body>
 <header class="top">
@@ -224,6 +230,8 @@ footer a{color:var(--gold)}
 <h2 class="title" id="title">כל השיעורים</h2>
 <div class="subs" id="subs"></div>
 <div id="notice"></div>
+<p class="hdate" id="hdate" hidden></p>
+<div id="today" hidden></div>
 <ul class="list" id="list"></ul>
 <button class="btn more" id="more" type="button" hidden>להציג עוד</button>
 </main>
@@ -420,7 +428,72 @@ function current() {
   }
   return a;
 }
+/* ---------- לוח שנה עברי ---------- */
+const NIK = /[\u0591-\u05C7]/g;
+const BOOKS = ['בראשית', 'שמות', 'ויקרא', 'במדבר', 'דברים'];
+const SEASONS = [
+  { label: 'ימים נוראים וחג הסוכות', at: (H, y) => new H(1, 7, y), before: 30, after: 23, kw: ['ראש השנה', 'יום הכיפורים', 'יום כיפור', 'כיפור', 'סוכות', 'סוכה', 'שמחת תורה', 'תשובה', 'אלול', 'ימים נוראים', 'שופר', 'הושענא'] },
+  { label: 'חנוכה', at: (H, y) => new H(25, 9, y), before: 10, after: 8, kw: ['חנוכה', 'מכבים', 'חשמונאים'] },
+  { label: 'ט״ו בשבט', at: (H, y) => new H(15, 11, y), before: 10, after: 1, kw: ['ט"ו בשבט', 'טו בשבט', 'פירות הארץ'] },
+  { label: 'פורים', at: (H, y) => new H(14, H.isLeapYear(y) ? 13 : 12, y), before: 14, after: 2, kw: ['פורים', 'מגילת אסתר', 'מגילה', 'משלוח מנות', 'אסתר', 'זכור', 'עמלק', 'שקלים'] },
+  { label: 'פסח', at: (H, y) => new H(15, 1, y), before: 28, after: 7, kw: ['פסח', 'הגדה', 'הגדה של פסח', 'חמץ', 'מצה', 'ליל הסדר', 'יציאת מצרים', 'פרשת פרה', 'פרה אדומה'] },
+  { label: 'יום העצמאות ויום ירושלים', at: (H, y) => new H(5, 2, y), before: 7, after: 24, kw: ['יום העצמאות', 'עצמאות', 'יום ירושלים', 'ארץ ישראל', 'ספירת העומר'] },
+  { label: 'ל״ג בעומר', at: (H, y) => new H(18, 2, y), before: 6, after: 1, kw: ['ל"ג בעומר', 'לג בעומר', 'רשב"י', 'רבי שמעון בר יוחאי'] },
+  { label: 'שבועות', at: (H, y) => new H(6, 3, y), before: 10, after: 1, kw: ['שבועות', 'חג השבועות', 'מתן תורה', 'קבלת התורה', 'מגילת רות'] },
+  { label: 'בין המצרים ותשעה באב', at: (H, y) => new H(9, 5, y), before: 23, after: 1, kw: ['חורבן', 'תשעה באב', 'ט באב', 'בין המצרים', 'איכה', 'בית המקדש'] }
+];
+function kwRe(w) { return new RegExp('(^| )[ובכלמשה]{0,3}' + norm(w).replace(/ /g, ' ') + '( |$)') }
+SEASONS.forEach(s => s.re = s.kw.map(kwRe));
+function nameRe(n) {
+  const s = norm(n.replace(NIK, ''));
+  const body = [...s].map(c => c === ' ' ? ' ' : (c === 'ו' || c === 'י') ? c + '?' : c).join('[וי]?');
+  return new RegExp('(^| )פרשת ' + body + '( |$)');
+}
+const PARASHA_ALT = { 'נצבים': ['ניצבים'], 'שלח': ['שלח לך'], 'קרח': ['קורח'], 'חקת': ['חוקת'], 'פינחס': ['פנחס'], 'בהעלתך': ['בהעלותך'], 'וזאת הברכה': ['ברכה'], 'אחרי מות': ['אחרי'] };
+let CAL = null;
+function buildCal() {
+  const hc = window.hebcal; if (!hc) return null;
+  const H = hc.HDate, today = new H(new Date()), sat = today.onOrAfter(6);
+  const sed = hc.getSedra(sat.getFullYear(), true).lookup(sat);
+  const names = sed.chag ? [] : sed.parsha.map(p => hc.Locale.gettext(p, 'he').replace(NIK, ''));
+  const pi = sed.chag ? -1 : (hc.parshiot || []).indexOf(sed.parsha[0]);
+  const book = pi < 0 ? '' : BOOKS[pi < 12 ? 0 : pi < 23 ? 1 : pi < 33 ? 2 : pi < 43 ? 3 : 4];
+  const y = today.getFullYear(), d = today.abs();
+  const seasons = SEASONS.filter(s => [y - 1, y, y + 1].some(yy => { const a = s.at(H, yy).abs(); return d >= a - s.before && d <= a + s.after }));
+  const wd = new Date().toLocaleDateString('he-IL', { weekday: 'long' });
+  return { date: wd + ' · ' + today.renderGematriya(true), names, book, seasons };
+}
+function timely(f) { return !(f.path[0] === 'גמרא' || f.path.some(p => /שיעורים שבועות|לא ידוע/.test(p))) }
+function homeView() {
+  if (!CAL) CAL = buildCal();
+  const pool = FILES.filter(f => timely(f) && (st.filter === 'all' || f.k === st.filter)), used = new Set(), sec = [];
+  const take = (a, title, hint) => { a = a.filter(f => !used.has(f.id)); if (!a.length) return; a.forEach(f => used.add(f.id)); sec.push('<h3>' + title + '</h3>' + (hint ? '<p class="hint">' + hint + '</p>' : '') + '<ul class="list">' + a.map(row).join('') + '</ul>') };
+  const byName = (x, y) => x.title.localeCompare(y.title, 'he', { numeric: true });
+  if (CAL) {
+    $('#hdate').textContent = CAL.date + (CAL.names.length ? ' · השבוע: פרשת ' + CAL.names.join('–') : '');
+    if (CAL.names.length) {
+      const res = CAL.names.flatMap(n => [n, ...(PARASHA_ALT[n] || [])]).map(nameRe);
+      const pa = pool.filter(f => res.some(r => r.test(norm(f.title)))).sort(byName);
+      const label = 'פרשת השבוע – ' + esc(CAL.names.join('–'));
+      if (pa.length) take(pa, label);
+      else if (CAL.book) take(pool.filter(f => f.path[0] === 'פרשת שבוע' && f.path.some(p => p.includes(CAL.book))).sort(byName), label, 'עוד אין באתר שיעור על פרשת ' + esc(CAL.names.join('–')) + '. בינתיים, שיעורים נוספים מספר ' + CAL.book + ':');
+    }
+    CAL.seasons.forEach(s => take(pool.filter(f => s.re.some(r => r.test(f.key))).sort(byName), esc(s.label)));
+  } else $('#hdate').textContent = '';
+  const kids = CHILDREN[ROOT_ID] || [];
+  return (sec.length ? sec.join('') : (CAL ? '<p class="hint">לזמן הזה עוד אין שיעורים מתאימים באתר.</p>' : '<p class="hint">טוען את לוח השנה…</p>')) +
+    '<h3>לכל השיעורים</h3><p class="hint">בחרו תיקייה, חפשו בתיבת החיפוש, או פתחו את עץ השיעורים.</p><div class="subs">' +
+    kids.map(id => '<button class="sub" type="button" data-go="' + id + '">' + ICON.folder + '<span>' + esc(FOLDERS[id].name) + '</span><span class="c">' + (COUNTS[id] || 0) + '</span></button>').join('') + '</div>';
+}
+(function waitCal(n) { if (window.hebcal) { CAL = null; if (IDX) render() } else if (n < 60) setTimeout(() => waitCal(n + 1), 250) })(0);
+
 function render() {
+  const home = IDX && !st.q && st.folder === ROOT_ID && (st.filter === 'all' || st.filter === 'audio' || st.filter === 'doc');
+  $('#today').hidden = $('#hdate').hidden = !home; $('#list').hidden = !!home;
+  if (home) {
+    $('#title').textContent = 'לזמן הזה'; $('#crumbs').innerHTML = ''; $('#subs').innerHTML = ''; $('#notice').innerHTML = '';
+    $('#today').innerHTML = homeView(); $('#more').hidden = true; markTree(); markCur(); return;
+  }
   const fol = FOLDERS[st.folder] || FOLDERS[ROOT_ID];
   const special = st.filter === 'fav' ? 'מועדפים' : st.filter === 'recent' ? 'האזנתי לאחרונה' : '';
   $('#title').textContent = st.q ? 'תוצאות חיפוש: ' + st.q : special || fol.name;
