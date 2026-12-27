@@ -30,6 +30,7 @@ header.top{background:var(--card);border-bottom:1px solid var(--line);position:s
 .brand b{font:700 19px var(--serif);display:block;line-height:1.2}
 .brand small{color:var(--muted);font-size:13px}
 .topbtns{display:flex;gap:8px}
+.lbs{display:none}
 .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:9px 14px;font-weight:500;font-size:15px;cursor:pointer;text-decoration:none;color:var(--ink);min-height:44px}
 .btn:hover{background:var(--soft)}
 .btn.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -111,6 +112,14 @@ h2.title{font:700 30px/1.2 var(--serif);margin:0 0 12px}
 .info .t{font-weight:700;font-size:17px;overflow-wrap:anywhere;text-align:start;background:none;border:0;padding:0;cursor:pointer}
 .info .t:hover{text-decoration:underline}
 .info .m{font-size:13px;color:var(--muted)}
+.sum{font-size:14px;color:#3f3b34;line-height:1.5;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.sum.open{-webkit-line-clamp:unset}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.tag{border:1px solid var(--line2);background:var(--soft);color:var(--brass);border-radius:999px;padding:2px 10px;font-size:12.5px;cursor:pointer;min-height:26px;font-family:inherit}
+.tag:hover{background:var(--gold);color:var(--ink)}
+.tag .c{color:var(--muted);font-size:11px;margin-inline-start:4px}
+.topics{display:flex;flex-wrap:wrap;gap:7px}
+.topics .tag{font-size:14px;padding:5px 13px;min-height:34px}
 .prog{height:3px;background:var(--line);border-radius:2px;max-width:220px;margin-top:4px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--brass)}
 .acts{display:flex;gap:2px;flex:none}
@@ -165,6 +174,11 @@ footer a{color:var(--gold)}
   .treebtn{display:inline-flex}
   .closetree{display:inline-flex!important}
   .topbtns .lbl{display:none}
+  .top .wrap{flex-wrap:wrap;gap:8px;padding-top:8px;padding-bottom:8px}
+  .topbtns{width:100%;justify-content:space-between;gap:4px}
+  .topbtns .btn{flex:1 1 0;flex-direction:column;gap:3px;padding:6px 2px;min-height:52px;border-radius:9px;justify-content:center}
+  .topbtns .btn svg{width:19px;height:19px}
+  .lbs{display:block;font-size:11px;line-height:1.1;font-weight:500;white-space:nowrap}
   .brand small{display:none}
   .brand b{font-size:17px}
   .hero .wrap{padding-top:28px;padding-bottom:26px}
@@ -188,11 +202,11 @@ footer a{color:var(--gold)}
 <div class="wrap">
 <a class="brand" href="#" id="home"><span class="logo" aria-hidden="true">ו</span><span><b>ודיברת בם</b><small>שיעורי הרב מנחם בן יעקב זצ"ל</small></span></a>
 <div class="topbtns">
-<a class="btn" href="acharei-mitato.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c-1.6 2-2.3 3.3-2.3 4.4a2.3 2.3 0 0 0 4.6 0c0-1.1-.7-2.4-2.3-4.4z"/><path d="M12 9.2v1.8"/><rect x="8.5" y="11" width="7" height="10" rx="1"/><path d="M6 21h12"/></svg><span class="lbl">אחר מיטתו – מאמרים והספדים</span></a>
-<a class="btn" href="https://meirtv.com/rabbis/3802/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="lbl">שיעורים באתר מכון מאיר</span></a>
-<button class="btn" id="installApp" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M11 18h2"/></svg><span class="lbl">התקנת האפליקציה</span></button>
-<button class="btn" id="shareSite" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="lbl">שיתוף האתר</span></button>
-<button class="btn dark" id="openUpload" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span class="lbl">העלאת שיעור</span></button>
+<a class="btn" href="acharei-mitato.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c-1.6 2-2.3 3.3-2.3 4.4a2.3 2.3 0 0 0 4.6 0c0-1.1-.7-2.4-2.3-4.4z"/><path d="M12 9.2v1.8"/><rect x="8.5" y="11" width="7" height="10" rx="1"/><path d="M6 21h12"/></svg><span class="lbl">אחר מיטתו – מאמרים והספדים</span><span class="lbs">אחר מיטתו</span></a>
+<a class="btn" href="https://meirtv.com/rabbis/3802/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="lbl">שיעורים באתר מכון מאיר</span><span class="lbs">מכון מאיר</span></a>
+<button class="btn" id="installApp" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M11 18h2"/></svg><span class="lbl">התקנת האפליקציה</span><span class="lbs">התקנה</span></button>
+<button class="btn" id="shareSite" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="lbl">שיתוף האתר</span><span class="lbs">שיתוף</span></button>
+<button class="btn dark" id="openUpload" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span class="lbl">העלאת שיעור</span><span class="lbs">העלאה</span></button>
 </div>
 </div>
 </header>
@@ -392,12 +406,12 @@ function mediaUrl(id) { return API_KEY ? 'https://www.googleapis.com/drive/v3/fi
 function dlUrl(id) { return 'https://drive.google.com/uc?export=download&id=' + id }
 
 /* ---------- מצב ---------- */
-let TR = {}, IDX = null, FILES = [], BYID = {}, FOLDERS = {}, CHILDREN = {}, COUNTS = {};
+let TR = {}, META = {}, IDX = null, FILES = [], BYID = {}, FOLDERS = {}, CHILDREN = {}, COUNTS = {};
 const st = { folder: ROOT_ID, filter: 'all', q: '', sort: LS.get('sort', 'name'), shown: PAGE };
 let favs = new Set(LS.get('favs', [])), recent = LS.get('recent', []), pos = LS.get('pos', {});
 
 function load(idx) {
-  IDX = idx; TR = idx.transcripts || {};
+  IDX = idx; TR = idx.transcripts || {}; META = idx.meta || {};
   FOLDERS = { [ROOT_ID]: { id: ROOT_ID, path: [], name: 'כל השיעורים' } };
   idx.folders.forEach(f => FOLDERS[f.id] = { id: f.id, path: f.path, name: pretty(f.path[f.path.length - 1]) });
   const byPath = {}; Object.values(FOLDERS).forEach(f => byPath[f.path.join('\u241F')] = f.id);
@@ -408,7 +422,7 @@ function load(idx) {
   });
   Object.values(CHILDREN).forEach(a => a.sort((x, y) => FOLDERS[x].name.localeCompare(FOLDERS[y].name, 'he', { numeric: true })));
   FILES = idx.files.filter(f => kind(f) !== 'other').map(f => Object.assign({}, f, { title: pretty(f.name), k: kind(f), where: f.path.map(pretty).join(' › ') }));
-  FILES.forEach(f => { f.key = norm(f.title + ' ' + f.path.join(' ')); BYID[f.id] = f });
+  FILES.forEach(f => { const m = META[f.id] || {}; f.tags = m.tags || []; f.sum = m.sum || ''; f.key = norm(f.title + ' ' + f.path.join(' ') + ' ' + f.tags.join(' ') + ' ' + f.sum); BYID[f.id] = f });
   COUNTS = {}; FILES.forEach(f => { let id = f.folderId; while (id && FOLDERS[id]) { COUNTS[id] = (COUNTS[id] || 0) + 1; id = FOLDERS[id].parent } });
   COUNTS[ROOT_ID] = FILES.length;
   const na = FILES.filter(f => f.k === 'audio').length;
@@ -493,6 +507,13 @@ function buildCal() {
   const wd = new Date().toLocaleDateString('he-IL', { weekday: 'long' });
   return { date: wd + ' · ' + today.renderGematriya(true), names, book, seasons };
 }
+function topicsHtml() {
+  const c = {}; FILES.forEach(f => f.tags.forEach(x => c[x] = (c[x] || 0) + 1));
+  const top = Object.keys(c).sort((a, b) => c[b] - c[a] || a.localeCompare(b, 'he')).slice(0, 40);
+  if (!top.length) return '';
+  return '<h3>נושאים</h3><p class="hint">לחצו על נושא כדי לראות את כל השיעורים שעוסקים בו.</p><div class="topics">' +
+    top.sort((a, b) => a.localeCompare(b, 'he')).map(x => '<button class="tag" type="button" data-tag="' + esc(x) + '">' + esc(x) + (c[x] > 1 ? '<span class="c">' + c[x] + '</span>' : '') + '</button>').join('') + '</div>';
+}
 function timely(f) { return !(f.path[0] === 'גמרא' || f.path.some(p => /שיעורים שבועות|לא ידוע/.test(p))) }
 function homeView() {
   if (!CAL) CAL = buildCal();
@@ -512,7 +533,7 @@ function homeView() {
   } else $('#hdate').textContent = '';
   const kids = CHILDREN[ROOT_ID] || [];
   return (sec.length ? sec.join('') : (CAL ? '<p class="hint">לזמן הזה עוד אין שיעורים מתאימים באתר.</p>' : '<p class="hint">טוען את לוח השנה…</p>')) +
-    '<h3>לכל השיעורים</h3><p class="hint">בחרו תיקייה, חפשו בתיבת החיפוש, או פתחו את עץ השיעורים.</p><div class="subs">' +
+    topicsHtml() + '<h3>לכל השיעורים</h3><p class="hint">בחרו תיקייה, חפשו בתיבת החיפוש, או פתחו את עץ השיעורים.</p><div class="subs">' +
     kids.map(id => '<button class="sub" type="button" data-go="' + id + '">' + ICON.folder + '<span>' + esc(FOLDERS[id].name) + '</span><span class="c">' + (COUNTS[id] || 0) + '</span></button>').join('') + '</div>';
 }
 (function waitCal(n) { if (window.hebcal) { CAL = null; if (IDX) render() } else if (n < 60) setTimeout(() => waitCal(n + 1), 250) })(0);
@@ -558,16 +579,17 @@ function row(f) {
       : '<span class="pb off" title="פורמט שהדפדפן לא מנגן" aria-hidden="true">' + ICON.play + '</span>';
   const meta = [f.where || 'ראשי', f.k === 'doc' ? ext(f.name).toUpperCase() : (playable(f) ? '' : 'WMA – להורדה בלבד'), fmtSize(f.size)].filter(Boolean).join(' · ');
   return '<li class="row" id="r-' + f.id + '">' + btn +
-    '<div class="info"><button class="t" type="button" ' + (f.k === 'doc' ? 'data-open' : playable(f) ? 'data-play' : 'data-dl') + '="' + f.id + '">' + esc(f.title) + '</button><span class="m">' + esc(meta) + '</span>' + (TR[f.id] ? '<button class="trb" type="button" data-tr="' + f.id + '">להורדת תמלול</button>' : '') + (d ? '<span class="prog" aria-label="הושמעו ' + d + '%"><i style="width:' + d + '%"></i></span>' : '') + '</div>' +
+    '<div class="info"><button class="t" type="button" ' + (f.k === 'doc' ? 'data-open' : playable(f) ? 'data-play' : 'data-dl') + '="' + f.id + '">' + esc(f.title) + '</button><span class="m">' + esc(meta) + '</span>' + (f.sum ? '<span class="sum" title="לחצו להרחבה">' + esc(f.sum) + '</span>' : '') + (f.tags.length ? '<span class="tags">' + f.tags.map(x => '<button class="tag" type="button" data-tag="' + esc(x) + '">' + esc(x) + '</button>').join('') + '</span>' : '') + (TR[f.id] ? '<button class="trb" type="button" data-tr="' + f.id + '">להורדת תמלול</button>' : '') + (d ? '<span class="prog" aria-label="הושמעו ' + d + '%"><i style="width:' + d + '%"></i></span>' : '') + '</div>' +
     '<div class="acts"><button class="ib' + (favs.has(f.id) ? ' fav' : '') + '" type="button" data-fav="' + f.id + '" aria-pressed="' + favs.has(f.id) + '" aria-label="מועדף">' + ICON.star + '</button>' +
     '<button class="ib sh" type="button" data-share="' + f.id + '" aria-label="שיתוף">' + ICON.share + '</button>' +
     '<a class="ib" href="' + dlUrl(f.id) + '" target="_blank" rel="noopener" aria-label="הורדה">' + ICON.dl + '</a></div></li>';
 }
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-play],[data-open],[data-fav],[data-share],[data-go],[data-dl],[data-tr],[data-video]');
+  const t = e.target.closest('[data-play],[data-open],[data-fav],[data-share],[data-go],[data-dl],[data-tr],[data-video],[data-tag]');
   if (!t || t.closest('#treeRoot')) return;
   const d = t.dataset;
-  if (d.video) openVideo(d.video);
+  if (d.tag) searchFor(d.tag);
+  else if (d.video) openVideo(d.video);
   else if (d.tr) openTr(d.tr);
   else if (d.play) play(d.play);
   else if (d.open) openDoc(d.open);
@@ -580,6 +602,8 @@ $('#more').onclick = () => { st.shown += PAGE; render() };
 function setFilter(f, quiet) { st.filter = f; st.shown = PAGE; document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f)); if (!quiet) render() }
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => setFilter(b.dataset.f));
 $('#sort').value = st.sort; $('#sort').onchange = e => { st.sort = e.target.value; LS.set('sort', st.sort); render() };
+function searchFor(q) { $('#q').value = q; st.q = q; st.shown = PAGE; if (st.filter === 'fav' || st.filter === 'recent') setFilter('all', true); render(); $('#content').scrollIntoView({ behavior: 'smooth' }) }
+document.addEventListener('click', e => { const s = e.target.closest('.sum'); if (s) s.classList.toggle('open') });
 let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { st.q = e.target.value.trim(); st.shown = PAGE; if (st.q && (st.filter === 'fav' || st.filter === 'recent')) setFilter('all', true); render() }, 200) });
 $('#searchForm').onsubmit = e => { e.preventDefault(); st.q = $('#q').value.trim(); render(); $('#content').scrollIntoView({ behavior: 'smooth' }) };
 $('#home').onclick = e => { e.preventDefault(); setFilter('all', true); goFolder(ROOT_ID); window.scrollTo(0, 0) };
