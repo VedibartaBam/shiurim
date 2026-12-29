@@ -392,13 +392,13 @@ function norm(s) {
 }
 function ext(n) { const m = /\.([a-z0-9]+)$/i.exec(n); return m ? m[1].toLowerCase() : '' }
 function kind(f) {
-  if (f.yt) return 'video';
   const e = ext(f.name), m = f.mime || '';
+  if (f.yt || m.indexOf('video') === 0 || ['mp4', 'wmv', 'mov', 'avi', 'mkv'].includes(e)) return 'video';
   if (m.indexOf('audio') === 0 || ['mp3', 'wav', 'wma', 'm4a', 'opus', 'ogg', 'aac'].includes(e)) return 'audio';
   if (m === 'application/pdf' || /word|document/.test(m) || ['pdf', 'doc', 'docx'].includes(e)) return 'doc';
   return 'other';
 }
-function playable(f) { return kind(f) === 'audio' && ext(f.name) !== 'wma' }
+function playable(f) { return kind(f) === 'audio' && !['wma', 'amr', '3gpp', '3gp'].includes(ext(f.name)) }
 function fmtTime(s) { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0') }
 function fmtSize(b) { return b > 1e6 ? (b / 1e6).toFixed(b > 1e8 ? 0 : 1) + 'MB' : Math.max(1, Math.round(b / 1e3)) + 'KB' }
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
@@ -566,12 +566,12 @@ function render() {
 }
 function row(f) {
   if (f.k === 'video') {
-    const vm = [f.where, f.dur ? fmtTime(f.dur) : ''].filter(Boolean).join(' · ');
-    return '<li class="row" id="r-' + f.id + '"><button class="pb vid" type="button" data-video="' + f.id + '" style="background-image:url(https://i.ytimg.com/vi/' + f.yt + '/mqdefault.jpg)" aria-label="צפייה ב' + esc(f.title) + '">' + ICON.play + '</button>' +
+    const vm = [f.where, f.dur ? fmtTime(f.dur) : '', !f.yt && f.size ? fmtSize(f.size) : ''].filter(Boolean).join(' · ');
+    return '<li class="row" id="r-' + f.id + '"><button class="pb vid" type="button" data-video="' + f.id + '"' + (f.yt ? ' style="background-image:url(https://i.ytimg.com/vi/' + f.yt + '/mqdefault.jpg)"' : '') + ' aria-label="צפייה ב' + esc(f.title) + '">' + ICON.play + '</button>' +
       '<div class="info"><button class="t" type="button" data-video="' + f.id + '">' + esc(f.title) + '</button><span class="m">' + esc(vm) + '</span></div>' +
       '<div class="acts"><button class="ib' + (favs.has(f.id) ? ' fav' : '') + '" type="button" data-fav="' + f.id + '" aria-pressed="' + favs.has(f.id) + '" aria-label="מועדף">' + ICON.star + '</button>' +
       '<button class="ib sh" type="button" data-share="' + f.id + '" aria-label="שיתוף">' + ICON.share + '</button>' +
-      '<a class="ib" href="https://www.youtube.com/watch?v=' + f.yt + '" target="_blank" rel="noopener" aria-label="פתיחה ביוטיוב">' + ICON.ext + '</a></div></li>';
+      '<a class="ib" href="' + vidLink(f) + '" target="_blank" rel="noopener" aria-label="פתיחה בחלון חדש">' + ICON.ext + '</a></div></li>';
   }
   const p = pos[f.id], d = p && p.d ? Math.min(100, Math.round(p.t / p.d * 100)) : 0;
   const btn = f.k === 'doc' ? '<button class="pb doc" type="button" data-open="' + f.id + '" aria-label="קריאת ' + esc(f.title) + '">' + ICON.doc + '</button>'
@@ -648,11 +648,12 @@ function savePos(now) { if (!cur) return; const t = Date.now(); if (!now && t - 
 document.addEventListener('keydown', e => { if (e.code === 'Space' && cur && !e.target.closest('input,select,textarea,button,dialog,a')) { e.preventDefault(); au.paused ? au.play() : au.pause() } });
 
 /* ---------- מסמכים ושיתוף ---------- */
+function vidLink(f) { return f.yt ? 'https://www.youtube.com/watch?v=' + f.yt : 'https://drive.google.com/file/d/' + f.id + '/view' }
 function openVideo(id) {
   const f = BYID[id]; if (!f) return; if (!au.paused) au.pause();
   $('#vidTitle').textContent = f.title;
-  $('#vidFrame').src = 'https://www.youtube-nocookie.com/embed/' + f.yt + '?autoplay=1&rel=0';
-  $('#vidOpen').href = 'https://www.youtube.com/watch?v=' + f.yt;
+  $('#vidFrame').src = f.yt ? 'https://www.youtube-nocookie.com/embed/' + f.yt + '?autoplay=1&rel=0' : 'https://drive.google.com/file/d/' + f.id + '/preview';
+  $('#vidOpen').href = vidLink(f); $('#vidOpen').textContent = f.yt ? 'צפייה ביוטיוב' : 'פתיחה בדרייב';
   $('#vidDlg').showModal(); history.replaceState(null, '', '#f=' + id);
 }
 $('#vidDlg').addEventListener('close', () => { $('#vidFrame').src = 'about:blank' });
