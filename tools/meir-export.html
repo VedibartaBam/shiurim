@@ -1,0 +1,12 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><title>ייצוא שיעורי מכון מאיר</title>
+<body style="font-family:sans-serif;padding:20px"><h1>ייצוא שיעורי מכון מאיר</h1><pre id="log"></pre>
+<script>
+const log = s => document.getElementById('log').textContent += s + '\n';
+const API = 'https://meirtv.com/wp-json/wp/v2/';
+async function j(u) { const r = await fetch(u); if (!r.ok) throw new Error(r.status + ' ' + u); return [await r.json(), r] }
+(async () => {
+  try { const [d, r] = await j(API + 'shiurim?rabbis=1153&per_page=1&_fields=id'); log('API: OK, total=' + r.headers.get('X-WP-Total') + ' pages100=' + Math.ceil(+r.headers.get('X-WP-Total') / 100)) } catch (e) { log('API: FAIL ' + e) }
+  try { const r = await fetch('https://meirtv.com/rss/rabbis/3802/posts/5/'); log('RSS: ' + r.status + ' len=' + (await r.text()).length) } catch (e) { log('RSS: FAIL ' + e) }
+  log('DONE');
+})();
+</script></body></html>
