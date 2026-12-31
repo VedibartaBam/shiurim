@@ -143,8 +143,16 @@ h2.title{font:700 30px/1.2 var(--serif);margin:0 0 12px}
 .pinfo b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pinfo span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seek{flex:3 1 260px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.seek input{flex:1;accent-color:var(--brass);direction:rtl}
-.pctl{display:flex;gap:4px;align-items:center}
+.seek{direction:ltr}
+.seek input{flex:1;accent-color:var(--brass);direction:ltr;height:28px;cursor:pointer;touch-action:none}
+.pctl{display:flex;gap:4px;align-items:center;direction:ltr}
+.pctl .skip{min-width:48px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pctl .skip small{font-size:9px;font-weight:500;color:var(--muted)}
+.spd{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.spd select{direction:ltr;border:1px solid var(--line2);background:var(--bg,#fff);color:var(--ink);border-radius:8px;padding:6px 4px;font-weight:700;font-size:14px;min-height:40px;cursor:pointer}
+@media (max-width:600px){.spd .lbl2{display:none}.pctl .skip{min-width:44px}}
+.meirb{display:inline-block;margin-top:4px;font-size:12px;color:var(--muted)}
+.meirb a{color:inherit}
 .pctl .ib{font-size:12px;font-weight:700;color:var(--ink)}
 .rate{direction:ltr;border:1px solid var(--line2);background:transparent;border-radius:8px;padding:6px 10px;font-weight:700;font-size:13px;cursor:pointer;min-height:40px;min-width:56px}
 
@@ -275,15 +283,15 @@ footer a{color:var(--gold)}
 <div class="pinfo"><b id="pTitle"></b><span id="pPath"></span></div>
 <div class="seek"><span id="tCur">0:00</span><label class="vh" for="pos">מיקום בשיעור</label><input id="pos" type="range" min="0" max="0" step="1" value="0"><span id="tDur">0:00</span></div>
 <div class="pctl">
-<button class="ib" type="button" id="back" aria-label="15 שניות אחורה">‎−15</button>
-<button class="ib" type="button" id="fwd" aria-label="15 שניות קדימה">‎+15</button>
-<button class="rate" type="button" id="rate" aria-label="מהירות השמעה">1×</button>
+<button class="ib skip" type="button" id="back" aria-label="15 שניות אחורה">⟲ 15<small>אחורה</small></button>
+<button class="ib skip" type="button" id="fwd" aria-label="15 שניות קדימה">15 ⟳<small>קדימה</small></button>
+<label class="spd"><span class="lbl2">מהירות</span><select id="rate" aria-label="מהירות השמעה"><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label>
 <a class="ib" id="dl" href="#" target="_blank" rel="noopener" aria-label="הורדה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></a>
 <button class="ib" type="button" id="closeP" aria-label="סגירת הנגן"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 </div>
 </div>
-<audio id="audio" preload="metadata"></audio>
+<audio id="audio" preload="metadata" playsinline></audio>
 
 <dialog id="docDlg" class="wide" aria-labelledby="docTitle">
 <div class="dh"><h3 id="docTitle"></h3><div style="display:flex;gap:6px"><a class="btn" id="docOpen" target="_blank" rel="noopener">פתיחה בדרייב</a><button class="btn" type="button" data-close>סגירה</button></div></div>
@@ -383,27 +391,28 @@ function pretty(s) {
     .replace(/^\d{3} \d{5} /, '')
     .replace(new RegExp('([' + HEB + '])_([' + HEB + '])', 'g'), '$1"$2')
     .replace(new RegExp('([' + HEB + '])_(?=\\s|$|[-–])', 'g'), "$1'")
-    .replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+    .replace(/_/g, ' ').replace(new RegExp("([" + HEB + "])''([" + HEB + "])", 'g'), '$1״$2').replace(/\s+/g, ' ').trim();
 }
 const FIN = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
 function norm(s) {
   return String(s).toLowerCase().replace(/[\u0591-\u05C7]/g, '').replace(/[ךםןףץ]/g, c => FIN[c])
-    .replace(/["'״׳_\-–.,:;()\[\]+]/g, ' ').replace(/\s+/g, ' ').trim();
+    .replace(/["'״׳`]/g, '').replace(/[_\-–.,:;()\[\]+]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 function ext(n) { const m = /\.([a-z0-9]+)$/i.exec(n); return m ? m[1].toLowerCase() : '' }
 function kind(f) {
   const e = ext(f.name), m = f.mime || '';
-  if (f.yt || m.indexOf('video') === 0 || ['mp4', 'wmv', 'mov', 'avi', 'mkv'].includes(e)) return 'video';
+  if (f.yt || m === 'meir/page' || m.indexOf('video') === 0 || ['mp4', 'wmv', 'mov', 'avi', 'mkv'].includes(e)) return 'video';
   if (m.indexOf('audio') === 0 || ['mp3', 'wav', 'wma', 'm4a', 'opus', 'ogg', 'aac'].includes(e)) return 'audio';
   if (m === 'application/pdf' || /word|document/.test(m) || ['pdf', 'doc', 'docx'].includes(e)) return 'doc';
   return 'other';
 }
 function playable(f) { return kind(f) === 'audio' && !['wma', 'amr', '3gpp', '3gp'].includes(ext(f.name)) }
 function fmtTime(s) { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0') }
-function fmtSize(b) { return b > 1e6 ? (b / 1e6).toFixed(b > 1e8 ? 0 : 1) + 'MB' : Math.max(1, Math.round(b / 1e3)) + 'KB' }
+function fmtSize(b) { if (!b) return ''; return b > 1e6 ? (b / 1e6).toFixed(b > 1e8 ? 0 : 1) + 'MB' : Math.max(1, Math.round(b / 1e3)) + 'KB' }
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
 function mediaUrl(id) { return API_KEY ? 'https://www.googleapis.com/drive/v3/files/' + id + '?alt=media&key=' + API_KEY : 'https://drive.usercontent.google.com/download?id=' + id + '&export=download' }
-function dlUrl(id) { return 'https://drive.google.com/uc?export=download&id=' + id }
+function dlUrl(id) { const f = BYID[id]; if (f && f.src === 'meir') return f.url || f.page; return 'https://drive.google.com/uc?export=download&id=' + id }
+function fileDl(f) { return f.src === 'meir' ? (f.url || f.page) : dlUrl(f.id) }
 
 /* ---------- מצב ---------- */
 let TR = {}, META = {}, IDX = null, FILES = [], BYID = {}, FOLDERS = {}, CHILDREN = {}, COUNTS = {};
@@ -422,7 +431,7 @@ function load(idx) {
   });
   Object.values(CHILDREN).forEach(a => a.sort((x, y) => FOLDERS[x].name.localeCompare(FOLDERS[y].name, 'he', { numeric: true })));
   FILES = idx.files.filter(f => kind(f) !== 'other').map(f => Object.assign({}, f, { title: pretty(f.name), k: kind(f), where: f.path.map(pretty).join(' › ') }));
-  FILES.forEach(f => { const m = META[f.id] || {}; f.tags = m.tags || []; f.sum = m.sum || ''; f.key = norm(f.title + ' ' + f.path.join(' ') + ' ' + f.tags.join(' ') + ' ' + f.sum); BYID[f.id] = f });
+  FILES.forEach(f => { const m = META[f.id] || {}; f.tags = (m.tags || []).concat((f.mtags || []).filter(x => !(m.tags || []).includes(x))); f.sum = m.sum || ''; f.key = norm(f.title + ' ' + f.path.join(' ') + ' ' + f.tags.join(' ') + ' ' + f.sum); BYID[f.id] = f });
   COUNTS = {}; FILES.forEach(f => { let id = f.folderId; while (id && FOLDERS[id]) { COUNTS[id] = (COUNTS[id] || 0) + 1; id = FOLDERS[id].parent } });
   COUNTS[ROOT_ID] = FILES.length;
   const na = FILES.filter(f => f.k === 'audio').length;
@@ -579,7 +588,7 @@ function row(f) {
       : '<span class="pb off" title="פורמט שהדפדפן לא מנגן" aria-hidden="true">' + ICON.play + '</span>';
   const meta = [f.where || 'ראשי', f.k === 'doc' ? ext(f.name).toUpperCase() : (playable(f) ? '' : 'WMA – להורדה בלבד'), fmtSize(f.size)].filter(Boolean).join(' · ');
   return '<li class="row" id="r-' + f.id + '">' + btn +
-    '<div class="info"><button class="t" type="button" ' + (f.k === 'doc' ? 'data-open' : playable(f) ? 'data-play' : 'data-dl') + '="' + f.id + '">' + esc(f.title) + '</button><span class="m">' + esc(meta) + '</span>' + (f.sum ? '<span class="sum" title="לחצו להרחבה">' + esc(f.sum) + '</span>' : '') + (f.tags.length ? '<span class="tags">' + f.tags.map(x => '<button class="tag" type="button" data-tag="' + esc(x) + '">' + esc(x) + '</button>').join('') + '</span>' : '') + (TR[f.id] ? '<button class="trb" type="button" data-tr="' + f.id + '">להורדת תמלול</button>' : '') + (d ? '<span class="prog" aria-label="הושמעו ' + d + '%"><i style="width:' + d + '%"></i></span>' : '') + '</div>' +
+    '<div class="info"><button class="t" type="button" ' + (f.k === 'doc' ? 'data-open' : playable(f) ? 'data-play' : 'data-dl') + '="' + f.id + '">' + esc(f.title) + '</button><span class="m">' + esc(meta) + '</span>' + (f.sum ? '<span class="sum" title="לחצו להרחבה">' + esc(f.sum) + '</span>' : '') + (f.tags.length ? '<span class="tags">' + f.tags.map(x => '<button class="tag" type="button" data-tag="' + esc(x) + '">' + esc(x) + '</button>').join('') + '</span>' : '') + (f.src === 'meir' ? '<span class="meirb">באדיבות <a href="' + esc(f.page) + '" target="_blank" rel="noopener">ערוץ מאיר</a></span>' : '') + (TR[f.id] ? '<button class="trb" type="button" data-tr="' + f.id + '">להורדת תמלול</button>' : '') + (d ? '<span class="prog" aria-label="הושמעו ' + d + '%"><i style="width:' + d + '%"></i></span>' : '') + '</div>' +
     '<div class="acts"><button class="ib' + (favs.has(f.id) ? ' fav' : '') + '" type="button" data-fav="' + f.id + '" aria-pressed="' + favs.has(f.id) + '" aria-label="מועדף">' + ICON.star + '</button>' +
     '<button class="ib sh" type="button" data-share="' + f.id + '" aria-label="שיתוף">' + ICON.share + '</button>' +
     '<a class="ib" href="' + dlUrl(f.id) + '" target="_blank" rel="noopener" aria-label="הורדה">' + ICON.dl + '</a></div></li>';
@@ -615,15 +624,16 @@ const au = $('#audio'); let cur = null, saveT = 0;
 function play(id) {
   const f = BYID[id]; if (!f) return;
   if (cur === id) { au.paused ? au.play() : au.pause(); return }
-  cur = id; au.src = mediaUrl(id); au.playbackRate = LS.get('rate', 1);
+  cur = id; au.src = f.url || mediaUrl(id); au.playbackRate = +LS.get('rate', 1) || 1; $('#pos').value = 0; $('#pos').max = 0; $('#tDur').textContent = '0:00';
   const p = pos[id]; if (p && p.t > 5 && (!p.d || p.t < p.d - 10)) au.currentTime = p.t;
   au.play().catch(() => {});
-  $('#player').hidden = false; $('#pTitle').textContent = f.title; $('#pPath').textContent = f.where; $('#dl').href = dlUrl(id);
+  $('#player').hidden = false; $('#pTitle').textContent = f.title; $('#pPath').textContent = f.where; $('#dl').href = fileDl(f);
   recent = [id].concat(recent.filter(x => x !== id)).slice(0, 40); LS.set('recent', recent);
   if ('mediaSession' in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({ title: f.title, artist: 'הרב מנחם בן יעקב זצ"ל', album: f.where });
     navigator.mediaSession.setActionHandler('seekbackward', () => skip(-15));
     navigator.mediaSession.setActionHandler('seekforward', () => skip(15));
+    try { navigator.mediaSession.setActionHandler('seekto', e => { au.currentTime = e.seekTime }) } catch (e) {}
   }
   markCur();
 }
@@ -633,24 +643,34 @@ function markCur() {
   if (cur) { const r = document.getElementById('r-' + cur); if (r) r.classList.add('cur') }
   $('#pp').innerHTML = au.paused ? ICON.play : ICON.pause; $('#pp').setAttribute('aria-label', au.paused ? 'ניגון' : 'השהיה');
 }
-function skip(s) { au.currentTime = Math.max(0, Math.min((au.duration || 0), au.currentTime + s)) }
+function durOf() { const d = au.duration; if (isFinite(d) && d > 0) return d; try { if (au.seekable.length) return au.seekable.end(au.seekable.length - 1) } catch (e) {} return 0 }
+function skip(s) { if (!cur) return; const d = durOf(); let t = au.currentTime + s; if (t < 0) t = 0; if (d && t > d - 1) t = d - 1; au.currentTime = t; $('#pos').value = Math.floor(t); $('#tCur').textContent = fmtTime(t) }
 $('#pp').onclick = () => { if (cur) au.paused ? au.play() : au.pause() };
 $('#back').onclick = () => skip(-15); $('#fwd').onclick = () => skip(15);
-$('#rate').onclick = () => { const r = RATES[(RATES.indexOf(au.playbackRate) + 1) % RATES.length] || 1; au.playbackRate = r; LS.set('rate', r); $('#rate').textContent = r + '×' };
-$('#rate').textContent = LS.get('rate', 1) + '×';
+$('#rate').value = String(LS.get('rate', 1));
+$('#rate').onchange = e => { const r = +e.target.value || 1; au.playbackRate = r; LS.set('rate', r) };
+au.addEventListener('ratechange', () => { if (String(au.playbackRate) !== $('#rate').value && [...$('#rate').options].some(o => o.value === String(au.playbackRate))) $('#rate').value = String(au.playbackRate) });
 $('#closeP').onclick = () => { au.pause(); $('#player').hidden = true; cur = null; markCur() };
-$('#pos').oninput = e => { au.currentTime = +e.target.value };
+let dragging = false;
+$('#pos').addEventListener('pointerdown', () => dragging = true);
+$('#pos').addEventListener('touchstart', () => dragging = true, { passive: true });
+$('#pos').oninput = e => { dragging = true; $('#tCur').textContent = fmtTime(+e.target.value) };
+$('#pos').onchange = e => { dragging = false; if (cur) au.currentTime = +e.target.value };
+['pointerup', 'touchend', 'pointercancel'].forEach(ev => $('#pos').addEventListener(ev, () => setTimeout(() => dragging = false, 300)));
+function setDur() { const d = durOf(); if (d) { $('#pos').max = Math.floor(d); $('#tDur').textContent = fmtTime(d) } }
+au.addEventListener('durationchange', setDur); au.addEventListener('progress', () => { if (!isFinite(au.duration)) setDur() });
 au.addEventListener('play', markCur); au.addEventListener('pause', () => { markCur(); savePos(true) });
-au.addEventListener('loadedmetadata', () => { $('#pos').max = Math.floor(au.duration || 0); $('#tDur').textContent = fmtTime(au.duration) });
-au.addEventListener('timeupdate', () => { $('#pos').value = Math.floor(au.currentTime); $('#tCur').textContent = fmtTime(au.currentTime); savePos() });
+au.addEventListener('loadedmetadata', () => { setDur(); au.playbackRate = +LS.get('rate', 1) || 1 });
+au.addEventListener('timeupdate', () => { if (!dragging) { $('#pos').value = Math.floor(au.currentTime); $('#tCur').textContent = fmtTime(au.currentTime) } savePos() });
 au.addEventListener('error', () => { if (cur) { $('#pPath').textContent = 'לא ניתן לנגן את הקובץ כאן – אפשר להוריד אותו' } });
 function savePos(now) { if (!cur) return; const t = Date.now(); if (!now && t - saveT < 5000) return; saveT = t; pos[cur] = { t: Math.floor(au.currentTime), d: Math.floor(au.duration || 0) }; LS.set('pos', pos) }
 document.addEventListener('keydown', e => { if (e.code === 'Space' && cur && !e.target.closest('input,select,textarea,button,dialog,a')) { e.preventDefault(); au.paused ? au.play() : au.pause() } });
 
 /* ---------- מסמכים ושיתוף ---------- */
-function vidLink(f) { return f.yt ? 'https://www.youtube.com/watch?v=' + f.yt : 'https://drive.google.com/file/d/' + f.id + '/view' }
+function vidLink(f) { if (f.page && !f.yt) return f.page; return f.yt ? 'https://www.youtube.com/watch?v=' + f.yt : 'https://drive.google.com/file/d/' + f.id + '/view' }
 function openVideo(id) {
   const f = BYID[id]; if (!f) return; if (!au.paused) au.pause();
+  if (f.src === 'meir' && !f.yt) { window.open(f.page, '_blank', 'noopener'); return }
   $('#vidTitle').textContent = f.title;
   $('#vidFrame').src = f.yt ? 'https://www.youtube-nocookie.com/embed/' + f.yt + '?autoplay=1&rel=0' : 'https://drive.google.com/file/d/' + f.id + '/preview';
   $('#vidOpen').href = vidLink(f); $('#vidOpen').textContent = f.yt ? 'צפייה ביוטיוב' : 'פתיחה בדרייב';
