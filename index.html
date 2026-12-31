@@ -145,7 +145,7 @@ h2.title{font:700 30px/1.2 var(--serif);margin:0 0 12px}
 .seek{flex:3 1 260px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .seek{direction:ltr}
 .seek input{flex:1;accent-color:var(--brass);direction:ltr;height:28px;cursor:pointer;touch-action:none}
-.pctl{display:flex;gap:4px;align-items:center;direction:ltr}
+.pctl{display:flex;gap:4px;align-items:center}
 .pctl .skip{min-width:48px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
 .pctl .skip small{font-size:9px;font-weight:500;color:var(--muted)}
 .spd{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
@@ -283,8 +283,8 @@ footer a{color:var(--gold)}
 <div class="pinfo"><b id="pTitle"></b><span id="pPath"></span></div>
 <div class="seek"><span id="tCur">0:00</span><label class="vh" for="pos">מיקום בשיעור</label><input id="pos" type="range" min="0" max="0" step="1" value="0"><span id="tDur">0:00</span></div>
 <div class="pctl">
-<button class="ib skip" type="button" id="back" aria-label="15 שניות אחורה">⟲ 15<small>אחורה</small></button>
 <button class="ib skip" type="button" id="fwd" aria-label="15 שניות קדימה">15 ⟳<small>קדימה</small></button>
+<button class="ib skip" type="button" id="back" aria-label="15 שניות אחורה">⟲ 15<small>אחורה</small></button>
 <label class="spd"><span class="lbl2">מהירות</span><select id="rate" aria-label="מהירות השמעה"><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label>
 <a class="ib" id="dl" href="#" target="_blank" rel="noopener" aria-label="הורדה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></a>
 <button class="ib" type="button" id="closeP" aria-label="סגירת הנגן"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
